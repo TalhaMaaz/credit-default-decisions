@@ -43,9 +43,10 @@ second benchmark: Statlog German Credit. Paper: [`paper/main.pdf`](paper/main.pd
 │   ├── study_a.py          Taiwan: RQ1 leakage, RQ2 benchmark, RQ3 calibration, RQ4 costs, explanations, RQ5 fairness
 │   ├── study_ext.py        German data, nested hyperparameter tuning, EOD noise floor
 │   ├── study_abl.py        preprocessing ablation (no scaling, undocumented codes kept)
+│   ├── summary_stats.py    trivial baselines (refuse/accept all) and 95% CIs
 │   ├── paper_figs.py       paper figures (IEEE style)
 │   └── make_tables.py      ablation table for the paper
-├── results/                every number of the paper as JSON (A1–A5 Taiwan, E1 German, E2 tuning, E3 noise floor, E4 ablation)
+├── results/                every number of the paper as JSON (A1–A5 Taiwan, E1 German, E2 tuning, E3 noise floor, E4 ablation, E5 baselines and CIs)
 ├── figures/                PNG previews of all figures
 ├── paper/                  LaTeX source (main.tex, refs.bib, figures/, tables/) and main.pdf
 └── DECISIONS.md            log of every design decision, with the reason

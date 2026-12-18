@@ -122,3 +122,26 @@
   Repository prepared for GitHub: README, `reproduce.sh`, `src/download_data.py`, `data/README.md`, direct
   `requirements.txt` + `requirements-lock.txt`, `.gitignore` excludes internal notes. Draft = 9 pages; final must be
   6 pages after the instructor's feedback. Submission: Monday 21 Dec 2026.
+
+- **D24 Instructor style study (18 Dec 2026).** Read the instructor's two 2026 J. Supercomputing papers (CuraSage,
+  BERTopic TTM) in full via PIEAS access; the ASOC survey was blocked and the FIT 2026 papers are not online yet. Both papers
+  share one skeleton: notation table, family-level related-work table (strength / weakness / how addressed), basic methods
+  + selection rationale, Algorithm 1, configuration table, trivial and ablation baselines, mean ± SD [95% CI] +
+  significance table, stratified analysis, candid Limitations + Future work subsections, GitHub link. Gap list in
+  `study_vault/Instructor paper style analysis.md`.
+
+- **D25 Instructor-style changes applied (18 Dec 2026).** Added to the paper:
+  - a Fig. 1 walk-through in the introduction;
+  - contributions as a list ("A novel ... Unlike ...");
+  - a notation table;
+  - the trivial baseline B0 (refuse / accept all) and a selection rationale for the baselines;
+  - 95% t intervals over the folds;
+  - a computational-cost note;
+  - Limitations and Future work as subsections.
+
+  New script `src/summary_stats.py` writes `results/E5_summary.json`. Honest new finding: at k = 10 the proposed rule is only 9% cheaper than
+  refusing everyone, and the published 0.27 threshold is dearer than refusing everyone. To stay at 9 pages:
+  - related-work table rows were shortened to one line each;
+  - the verdict table was compacted;
+  - figures were made about 8% shorter;
+  - repeated text was trimmed.
