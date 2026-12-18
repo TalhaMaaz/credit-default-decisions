@@ -1,9 +1,9 @@
-[   110s] taiwan no_scaling LR dAUC=-0.0009 dCost=+8.4
-[   110s] taiwan no_scaling KNN dAUC=-0.0963 dCost=+95.9
-[   111s] taiwan no_scaling MLP dAUC=-0.2029 dCost=+242.0
-[   111s] taiwan raw_codes LR dAUC=-0.0000 dCost=-1.4
-[   112s] taiwan raw_codes GB dAUC=-0.0004 dCost=+0.6
-[   118s] german no_scaling LR dAUC=+0.0099 dCost=-18.8
-[   118s] german no_scaling KNN dAUC=-0.1353 dCost=+73.8
-[   118s] german no_scaling MLP dAUC=-0.1773 dCost=+91.6
-[   118s] done
+[   105s] taiwan no_scaling LR dAUC=-0.0009 dCost=+8.4
+[   105s] taiwan no_scaling KNN dAUC=-0.0963 dCost=+95.9
+[   106s] taiwan no_scaling MLP dAUC=-0.2029 dCost=+242.0
+[   106s] taiwan raw_codes LR dAUC=-0.0000 dCost=-1.4
+[   107s] taiwan raw_codes GB dAUC=-0.0004 dCost=+0.6
+[   116s] german no_scaling LR dAUC=+0.0099 dCost=-18.8
+[   117s] german no_scaling KNN dAUC=-0.1353 dCost=+73.8
+[   117s] german no_scaling MLP dAUC=-0.1773 dCost=+91.6
+[   117s] done

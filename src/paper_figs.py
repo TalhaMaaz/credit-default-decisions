@@ -124,7 +124,8 @@ def fig_cost():
 # ---------------------------------------------------------------------------------------------- RQ5 fairness
 def fig_fairness():
     tw, ge = J("A5_fairness.json")["results"]["AGE<25"], J("E1_german.json")["fairness"]["results"]["AGE<25"]
-    nf = J("E3_eod_noise_floor.json")
+    nf = {ds: {a: {"mean": v["B5"]["null_p95"]} for a, v in r.items()}      # 95th percentile of the
+          for ds, r in J("R1_review_checks.json")["R1_permutation"].items()}   # within-class permutation null (D29)
     settings = [("aware_single_threshold", "Aware, one threshold", GREY, "o"),
                 ("unaware_single_threshold", "Unaware, one threshold", DARK, "s"),
                 ("fair_cost_thresholds_eps0.05", r"CFT, $\varepsilon$ = 0.05", BLUE, "^"),

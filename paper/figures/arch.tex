@@ -52,7 +52,7 @@
       (ev) at ([yshift=-0.55cm]s1.south west)
       {\textbf{Evaluation on untouched test folds.}\enspace
        AUC, PR-AUC $\;\cdot\;$ Brier, ECE $\;\cdot\;$ cost per 1{,}000
-       $\;\cdot\;$ EOD, proxy AUC, noise floor $\;\cdot\;$ EBM, SHAP
+       $\;\cdot\;$ EOD, proxy AUC, permutation test $\;\cdot\;$ EBM, SHAP
        $\;\cdot\;$ Friedman, Wilcoxon--Holm, 5x2cv $\;\cdot\;$ ablation};
 \foreach \i in {2,...,5} \draw[repl, black!40] (s\i.south) ++(0,-0.18) -- ([yshift=0pt]s\i.south |- ev.north);
 % legend for the novel component

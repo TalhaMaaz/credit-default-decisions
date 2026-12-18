@@ -16,6 +16,7 @@ cd src
 "$PY" study_a.py $FLAG                 # Taiwan: leakage, benchmark, calibration, costs, explanations, fairness
 "$PY" study_ext.py $FLAG               # German data, nested tuning, EOD noise floor
 "$PY" study_abl.py                     # preprocessing ablation
+"$PY" study_rev.py                     # review checks: permutation test, F-test, raw cost-tuned threshold -> R1
 "$PY" summary_stats.py                 # trivial baselines + 95% CIs -> results/E5_summary.json
 "$PY" paper_figs.py                    # paper figures   -> paper/figures/fig_*.pdf
 "$PY" make_tables.py                   # ablation table  -> paper/tables/ablation.tex

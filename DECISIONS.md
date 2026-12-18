@@ -177,3 +177,31 @@ To stay at 9 pages:
 - Each RQ now asks for a measurable outcome: AUC inflation; the AUC and cost gaps between the leading classifiers; ranking and PDs under ROS; 1/(1+k) against direct cost tuning and against fixed/F1 thresholds; the extra cost of deterministic group thresholds and which gaps exceed noise.
 - The RQ5 answer and all verdict-table hypotheses now match the new wording. RQ5's verdict is "Partly (large groups)".
 - Still 9 pages.
+
+## D29 (19 Dec 2026): review Groups A and B applied (new script `src/study_rev.py`, `results/R1_review_checks.json`)
+
+**Group B, new checks from the cached predictions:**
+- **Permutation test** (review major 2). Group labels are shuffled within each class, B = 1,000; one draw is the mean test EOD over the ten folds. This replaces the 200-permutation mean "noise floor" (old E3 kept, superseded).
+  - Taiwan: sex 0.027 (p = 0.001), age < 25 0.155 (p = 0.001) and age bands 0.063 (p = 0.001) are real; marital 0.082 is not (p = 0.15).
+  - CFT ε = 0.05 leaves a small real age gap (0.034, p = 0.016); ε = 0.02 reaches noise level (0.022, p = 0.59).
+  - German: the sex gap is noise (0.045, p = 0.76); the age gap is real (0.099, p = 0.014) and stays real after CFT (0.079, p = 0.002). The old text said "close to the noise floor"; corrected.
+  - Table VI now marks significant gaps with * and gives the 95th percentile of B5's null. Fig. 5 shades B5's 95th percentile.
+- **Raw cost-tuned threshold** (review item 9). It gives practically the cost of 1/(1+k) on isotonic PDs: within 1.0 per 1,000 (Taiwan) and 2.6 (German) for GB, LGBM and LR at every k, with p ≥ 0.07. So calibration removes the tuning, not cost.
+- **CFT test violation rate.** For age < 25 the test EOD exceeds ε in 20% (ε = 0.05) and 50% (ε = 0.02) of the folds; for the marital "other" group in 80%.
+- **Calibration within groups.** Taiwan PDs are calibrated within groups (ECE ≤ 0.03). German PDs underestimate the risk of applicants under 25 (mean PD 0.348 vs default rate 0.409).
+- **Other cost ratios.** The Taiwan age result holds at k = 2 (0.097 → 0.018, +1.2) and k = 10 (0.221 → 0.040, +7.0).
+- **Combined 5x2cv F-test** (Alpaydın 1999) is now the main test, with Wilcoxon and the t-test kept as secondary.
+  - RQ2: EBM vs GB p = 0.16; EBM vs the others p ≤ 0.024; German p ≥ 0.46; tuned LGBM vs GB 0.018 and vs EBM 0.011; tuned EBM vs GB 0.52; German tuned p ≥ 0.19.
+  - RQ4: Taiwan differences p ≤ 0.04. German k = 1 p = 0.034. German k = 10 F1 vs Bayes is not significant (p = 0.14), although Wilcoxon gives 0.002; the paper now says so.
+  - Ablation stars use the F-test; no star changed.
+
+**Group A, text:**
+- README matches the paper.
+- Acknowledgment / AI-use statement added (merged with Data and Code). The authors must approve the wording.
+- "Limitations and threats to validity": selection bias from accepted applicants only.
+- Abstract shortened.
+- Table I: Gunnarsson, Khalili and Hurlin replaced by Corbett-Davies, Menon–Williamson and DiCiccio.
+
+**To stay at 9 pages:**
+- Removed citations: Guo 2017, Niculescu-Mizil 2005, Baesens 2003, Brown 2012, Dastile 2020 (redundant or old).
+- Settings table rows merged; several sentences tightened.

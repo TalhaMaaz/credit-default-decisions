@@ -20,6 +20,7 @@ from common import FEATURES, N_JOBS, RES, SEED, load_raw
 from datasets import load
 from engine import SHOW, fold_job
 from study_a import ms, pmetrics, t52
+from study_rev import f52
 from study_ext import make_folds
 
 warnings.filterwarnings("ignore")
@@ -38,7 +39,7 @@ def raw_codes_taiwan(d):
 
 
 def summarize(y, F, P_ref, P_var):
-    """Metrics of a variant against the cached reference, per test fold, with the 5x2cv t-test on AUC and cost."""
+    """Metrics of a variant against the cached reference, per test fold, with the 5x2cv t- and F-tests on AUC and cost."""
     out = {}
     for tag, P in [("reference", P_ref), ("variant", P_var)]:
         rows = [pmetrics(y[F[f][1]], P[f][0]["raw"]) for f in range(len(F))]
@@ -50,6 +51,8 @@ def summarize(y, F, P_ref, P_var):
     out["delta_cost_k5"] = out["variant"]["cost_k5_bayes_iso"]["mean"] - out["reference"]["cost_k5_bayes_iso"]["mean"]
     out["t52_auc"] = t52(np.array(out["variant"]["_auc"]), np.array(out["reference"]["_auc"]))
     out["t52_cost"] = t52(np.array(out["variant"]["_cost"]), np.array(out["reference"]["_cost"]))
+    out["f52_auc_p"] = f52(out["variant"]["_auc"], out["reference"]["_auc"])   # Alpaydin's combined F-test (D29)
+    out["f52_cost_p"] = f52(out["variant"]["_cost"], out["reference"]["_cost"])
     for tag in ("reference", "variant"):
         out[tag].pop("_auc"), out[tag].pop("_cost")
     return out
