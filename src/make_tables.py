@@ -87,9 +87,8 @@ def ablation_table():
     full, comp = component_rows()
     pre = preprocessing_rows()
     L = [r"\begin{table}[t]",
-         r"\caption{Ablation study. Top: extra cost per 1{,}000 clients when one component is removed or replaced "
-         r"(reference: the full pipeline, same model). Bottom: change in AUC and in cost at $k=5$ when a "
-         r"preprocessing step is removed (* 5x2cv $p<0.05$).}",
+         r"\caption{Ablation study. Top: extra cost per 1{,}000 clients versus the full pipeline (same model). "
+         r"Bottom: change in AUC and cost ($k=5$) without a preprocessing step (* 5x2cv $p<0.05$).}",
          r"\label{tab:ablation}", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{2.6pt}",
          r"\begin{tabular}{llrrrr}", r"\toprule",
          r" & & \multicolumn{2}{c}{Taiwan} & \multicolumn{2}{c}{German} \\",
