@@ -76,7 +76,7 @@ def preprocessing_rows():
                 if r is None:
                     cells += ["--", "--"]
                     continue
-                star = "*" if r["t52_auc"]["p"] < 0.05 else ""
+                star = "*" if r["f52_auc_p"] < 0.05 else ""   # combined 5x2cv F-test (D29)
                 cells += [sgn(r["delta_AUC"], 3) + star, sgn(r["delta_cost_k5"], 1)]
             if cells.count("--") < 4:
                 rows.append(f"{lab[v]} & {m} & " + " & ".join(cells) + r" \\")
@@ -88,7 +88,7 @@ def ablation_table():
     pre = preprocessing_rows()
     L = [r"\begin{table}[t]",
          r"\caption{Ablation study. Top: extra cost per 1{,}000 clients versus the full pipeline (same model). "
-         r"Bottom: change in AUC and cost ($k=5$) without a preprocessing step (* 5x2cv $p<0.05$).}",
+         r"Bottom: change in AUC and cost ($k=5$) without a preprocessing step (* 5x2cv $F$-test $p<0.05$).}",
          r"\label{tab:ablation}", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{2.6pt}",
          r"\begin{tabular}{llrrrr}", r"\toprule",
          r" & & \multicolumn{2}{c}{Taiwan} & \multicolumn{2}{c}{German} \\",
