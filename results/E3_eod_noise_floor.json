@@ -1,0 +1,31 @@
+{
+  "what": "mean test-fold EOD after shuffling group labels within each test fold (200 permutations), unaware GB, one cost-optimal threshold, k = 5",
+  "taiwan": {
+    "SEX": {
+      "mean": 0.01450923906985419,
+      "sd": 0.0008234963227027992
+    },
+    "AGE<25": {
+      "mean": 0.025019073340605092,
+      "sd": 0.000640467174842472
+    },
+    "AGE3": {
+      "mean": 0.0276449733118106,
+      "sd": 0.001641492223528204
+    },
+    "MARRIAGE": {
+      "mean": 0.06930012906262567,
+      "sd": 0.0030343789198470504
+    }
+  },
+  "german": {
+    "SEX": {
+      "mean": 0.052180839302747375,
+      "sd": 0.01461219363603569
+    },
+    "AGE<25": {
+      "mean": 0.06758951008000594,
+      "sd": 0.020002268955696085
+    }
+  }
+}

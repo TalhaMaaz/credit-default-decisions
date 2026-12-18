@@ -1,0 +1,10 @@
+% Standalone build of Fig. 1 for the README:  pdflatex arch_standalone.tex && pdftoppm -r 220 -png -singlefile arch_standalone.pdf ../../figures/fig_architecture
+\documentclass[border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{times}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\renewcommand{\cite}[1]{[Chang et al.]}
+\begin{document}
+\input{arch.tex}
+\end{document}
