@@ -1,0 +1,124 @@
+# Decisions log
+
+## Paper choice (3 Dec 2026)
+- **D1 Constraint.** The assignment requires a base paper published in 2024–2026. Yeh & Lien (2009), and the other
+  two projects in `projecvt/` (heart disease 2019, student dropout 2022), do not qualify.
+- **D2 Chosen paper.** Bhandary & Ghosh, "Credit Card Default Prediction: An Empirical Analysis on Predictive
+  Performance Using Statistical and Machine Learning Methods", *J. Risk Financial Manag.* 18(1):23, published
+  9 Jan 2025, DOI 10.3390/jrfm18010023 (verified via Crossref and OpenAlex; ~50 citations in OpenAlex, Dec 2026).
+  Reasons: inside the date window; open access (CC BY 4.0), so the full text could be read and is saved in `papers/`;
+  uses the public UCI dataset 350, so results are reproducible and our tested code from `../credit_default_project/`
+  can be reused; and it has clear, checkable gaps that match the teacher's checklist.
+- **D3 Alternatives considered** (found via Crossref search for 2024+ journal articles):
+  - Liu, Zhang & Xiong, *Journal of Forecasting* 2024, DOI 10.1002/for.3080, Bayesian networks on six datasets.
+    More prestigious publisher (Wiley), but a harder method to reproduce. Kept as the backup if the teacher rejects MDPI.
+  - Lin & Wang, *Risks* 2025, DOI 10.3390/risks13120238, SHAP stability. Also MDPI, and a narrower scope.
+  - Wahab et al., *IoT and Cyber-Physical Systems* 2024, DOI 10.1016/j.iotcps.2024.09.001. Less relevant venue.
+  - Conference papers (Atlantis Press, SciTePress) were excluded: the assignment asks for a journal.
+- **D4 Journal standing.** JRFM is an MDPI journal indexed in Scopus (CiteScore 5.0 for 2025, as reported by MDPI);
+  impact-factor figures from aggregators disagree, so we do not quote one.
+- **D5 Claims about the paper were checked, not assumed.** Table 5 metrics were recomputed from the Table 4
+  confusion matrices (all match to ≤ 0.0001; each matrix sums to 6,000 = the 20% test split). Correlations
+  (|r| > 0.2 only for PAY_0, PAY_2–PAY_5), 35 duplicate rows (ignoring ID), and the undocumented codes
+  (EDUCATION 0/5/6: 345 rows; MARRIAGE 0: 54 rows) were computed from the UCI file.
+- **D6 Today's deliverable** is a discussion brief only (no slides), as requested. The full experiments, paper and
+  presentation follow this weekend.
+
+## Paper choice, revised (3 Dec 2026): stronger journal, more citations
+- **D7 Superseded D2.** The user asked for a stronger journal and more citations than the MDPI paper (29 Crossref /
+  53 OpenAlex citations). Its brief and code are kept in `alternatives/jrfm2025/`.
+- **D8 New base paper.** Chang, Xu, Akinloye, Benson & Hall, "Prediction of bank credit worthiness through credit risk
+  analysis: an explainable machine learning study", *Annals of Operations Research* 354:247–271 (2025; online
+  8 Jul 2024), DOI 10.1007/s10479-024-06134-x, open access. Citations: 99 (Springer page) / 148 (OpenAlex) in Dec
+  2026. Springer reports JIF 4.4 (2023) and CiteScore 9.8 (2024). Chosen from an OpenAlex search of 2024–2026 credit
+  articles ranked by citations. Its data are the same UCI Taiwan dataset (verified from its descriptive statistics),
+  so everything is reproducible and our code carries over.
+- **D9 Other strong candidates kept as backups:** Emmanuel, Sun & Wang, *Journal of Big Data* 11:23 (2024), DOI
+  10.1186/s40537-024-00882-0 (Springer, 105–135 citations; stacking + information-gain feature selection on the
+  Australian, German and Taiwan data; feature selection applied to the full dataset before splitting). Hurlin, Pérignon &
+  Saurin, "The Fairness of Credit Scoring Models", *Management Science* 2024, DOI 10.1287/mnsc.2022.03888 (elite
+  journal, 127 citations; fairness is its own topic, so our fairness novelty would overlap).
+- **D10 The paper's text could only be read in the browser** (Springer blocks scripted downloads). Table 2 was
+  transcribed from the Springer table page.
+- **D11 Pilot settings.** Models at library defaults (the paper reports no settings). Random over-sampling is done by
+  copying defaulters with replacement until the classes are equal. "As described" protocol = over-sample all
+  30,000 rows, then a random 75/25 split; 5 seeds (42, 1, 2, 3, 4). Main evaluation = 5×2 repeated stratified CV,
+  with 3-fold inner out-of-fold predictions for calibration and thresholds. Fairness uses GB (the paper's chosen
+  model) + isotonic calibration with a balanced-accuracy threshold; ThresholdOptimizer is fitted on out-of-fold
+  training scores.
+
+## Research direction (7 Dec 2026)
+- **D12 Teacher approved N1–N3** (leakage-free testing + calibration; cost threshold; EBM/SHAP/fairness mitigation).
+- **D13 Two-part plan, chosen after the citing-paper review** (vault: "Chang - Literature review of citing papers").
+  Part A = course IEEE paper = N1–N3 on the Taiwan data (`src/study_a.py`). Part B = journal paper = fair,
+  profit-aware accept / review / reject decisions on 5–6 credit data sets, built on Part A's code
+  (`src/datasets.py` registry, `src/decide.py` decision rules).
+- **D14 Part A settings.** 5x2 repeated stratified CV (enables Dietterich's 5x2cv t-test); calibrators and thresholds
+  fitted on inner 3-fold out-of-fold training predictions only; random over-sampling (ROS) only inside training folds;
+  cost model: missed defaulter = k, refused good client = 1, k in {1, 2, 3, 5, 10}, main k = 5; fairness model = GB
+  (the paper's choice) + isotonic; sensitive attributes sex, age < 25 (Kozodoi et al. 2022), age bands (<30, 30-45, >45),
+  marital status. Our mitigation = per-group cost-optimal thresholds under an equalized-odds budget (eps 0.05, 0.02),
+  compared with fairlearn's ThresholdOptimizer. Models at library defaults, as the paper reports no settings.
+- **D15 Environment.** The earlier shared venv and dataset symlink were removed in the clean-up; the project now has
+  its own `.venv` (Python 3.12, uv) and a copy of UCI dataset 350 in `data/raw/`.
+- **D16 Data copy.** The UCI download was too slow (about 9 KB/s, no resume), so `data/raw/taiwan_uci350.csv` was
+  made from OpenML 42477 (same 30,000 rows in the same order; x1–x23 renamed to the UCI names). Checked against the
+  pilot run on the UCI Excel file: same default count (6,636), mean LIMIT_BAL (167,484.3) and mean AGE (35.486). The UCI zip later finished downloading: all 30,000 x 25 cells are identical to the CSV.
+  `common.load_raw` reads the Excel file if present, else the CSV.
+- **D17 Compute.** Part A runs on the lab PC (dcis-bil-pc-04, 8 cores, 30 GB; no internet, so the Python 3.12
+  environment was copied from the laptop). Code in `~/credit2025` there; results copied back here.
+
+- **D18 Course paper drafted (11 Dec 2026).** `paper/main.tex` on the IEEE conference template (IEEEtran, June 2024),
+  references in `paper/refs.bib` (journal metadata checked against Crossref). Built with TinyTeX (TeX Live 2026,
+  user install in `~/.TinyTeX`, no sudo): `cd paper && latexmk -pdf main.tex`. The A5 figure now shows sex,
+  age < 25 and marital status (`study_a.py --plots-only` redraws it from `results/A5_fairness.json`).
+  Author block and AI-use statement are placeholders (TODO in main.tex).
+
+- **D19 Paper reframed as a standalone conference paper (12 Dec 2026).** New title "From Scores to Decisions in
+  Credit Default Prediction: Leakage-Free Evaluation, Calibrated Cost-Based Thresholds and Cost-Optimal Fairness".
+  The general problem (evaluation practice vs what a lender needs; Basel, IFRS 9, EU AI Act) leads, and Chang et al.
+  is the case study. Internal labels N1–N3 and A1–A5 removed from the paper (kept only in code, results and notes).
+  The fair group-threshold rule is named **cost-optimal fair thresholding (CFT)**: deterministic, unlike Fairlearn's
+  randomized thresholds. Added: gap statement, practice checklist, data/code availability statement, 3 regulatory
+  references. Figure labels "paper"/"Ours" renamed to "published"/"case study"/"CFT"; `--plots-only` now also
+  redraws A1. No results changed (re-run from cache, JSON byte-identical). Paper is 8 pages (page 8 = references).
+
+- **D20 Second data set + tuning (12 Dec 2026).** To answer the two obvious reviewer objections (one data set, default
+  settings). New `src/study_ext.py`; `datasets.py` now also loads **Statlog German Credit** (UCI 144, DOI
+  10.24432/C5NC77; `data/raw/german/`, downloaded from UCI): 1,000 applicants, 30% bad, 20 inputs → 48 one-hot;
+  documented cost matrix = k = 5; protected: sex (A92 = female, 310), age < 25 (149); unaware drops age, personal
+  status, foreign worker. `engine.make/fold_job` accept `params`.
+  - **E1** whole pipeline on German → `results/E1_german.json` (leakage, 5×2 CV benchmark, ROS, costs incl. Platt
+    and refuse-all, fairness with CFT and Fairlearn, proxy AUC).
+  - **E2** nested random search (20 candidates; LR full grid of 10; inner 3-fold log-loss on a different split from
+    the calibration OOF) for LR, RF, GB, LGBM, XGB, EBM on both data sets → `results/E2_tuning.json`,
+    `figures/E2_tuning.*`. ~45 min on 16 cores (laptop).
+  - **E3** EOD noise floor (group labels shuffled within test folds, 200×) → `results/E3_eod_noise_floor.json`.
+  - Findings: leakage, ties, ROS→PD shift and cost-rule advantage all replicate; tuning narrows Taiwan top-5 to
+    0.782–0.784 AUC (LGBM first, +0.002 vs GB/EBM, significant but negligible); German changes within noise; CFT
+    fails to beat noise on German (age < 25 floor 0.068); Taiwan marital gap 0.082 vs floor 0.069 = mostly noise.
+  - Paper: new subsections "Generalization to the German Credit data" and "Effect of hyperparameter tuning",
+    Tables V–VI, noise floor in methods; abstract/intro/discussion/conclusion updated. Now 9 pages (refs on 8–9).
+  - Caches (`results/*.joblib`) are git-ignored and shipped only in the optional cache zip.
+
+- **D21 Final paper evaluation (12 Dec 2026).** Reviewer-style check in `paper/REVIEW.md`: 480 numbers verified
+  against results JSON (0 mismatches), derived % recomputed, 39/39 references cited, regulatory refs checked on
+  EUR-Lex/BIS/IFRS sites. Fixed: tuned-tie overclaim (tuned LGBM +0.002 AUC is significant), grammar, German
+  details in limitations/methods, results roadmap. Open: page limit (9 pages now), authors, AI-use statement, code link.
+
+- **D22 Page length (12 Dec 2026).** Paper delivered as is (9 pages) to the instructor first; cut pages only if he
+  asks (options ready in `paper/REVIEW.md`). Next: presentation.
+
+- **D23 Restructure to the instructor's required format (18 Dec 2026).** The instructor specified the paper
+  structure (and the IEEE template `projecvt/template.pdf`): PGS introduction (problem / gaps / solution, ~1,000 words,
+  ~40 citations) with RQs and a system-architecture figure; related-work comparison table; mathematical problem
+  formulation; data-set details; base methods; proposed method + metrics; experiment parameters table; results by RQ;
+  ablation (incl. preprocessing); failure analysis; conclusion stating support/rejection per RQ; future work; at least
+  3 truly novel contributions. Done: `paper/main.tex` rewritten (old version in `paper/archive/`), title without
+  subtitle (template rule), TikZ architecture `paper/figures/arch.tex`, new single-column figures in 8 pt Times
+  (`src/paper_figs.py`), CFT as Algorithm 1, 27 new verified references (66 total; checked via Crossref/OpenAlex,
+  including the closest prior work Wang 2026, Xin 2026, Khalili 2026, Ellis 2026), new preprocessing ablation
+  (`src/study_abl.py` → `results/E4_preproc_ablation.json`), generated ablation table (`src/make_tables.py`).
+  Repository prepared for GitHub: README, `reproduce.sh`, `src/download_data.py`, `data/README.md`, direct
+  `requirements.txt` + `requirements-lock.txt`, `.gitignore` excludes internal notes. Draft = 9 pages; final must be
+  6 pages after the instructor's feedback. Submission: Monday 21 Dec 2026.

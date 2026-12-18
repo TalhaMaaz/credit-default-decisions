@@ -1,0 +1,28 @@
+\begin{table}[t]
+\caption{Ablation study. Top: extra cost per 1{,}000 clients when one component is removed or replaced (reference: the full pipeline, same model). Bottom: change in AUC and in cost at $k=5$ when a preprocessing step is removed (* 5x2cv $p<0.05$).}
+\label{tab:ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Taiwan} & \multicolumn{2}{c}{German} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Variant & Model & $k=5$ & $k=10$ & $k=5$ & $k=10$ \\
+\midrule
+$-$ calibration (raw PDs) & LR & $+$55.0 & $+$37.9 & $+$3.6 & $+$39.4 \\
+$-$ calibration (raw PDs) & LGBM & $-$0.6 & $-$2.7 & $+$70.2 & $+$207.6 \\
+$-$ cost rule: F1 threshold & GB & $+$36.5 & $+$355.0 & $+$5.6 & $+$240.4 \\
+$-$ cost rule: threshold 0.5 & GB & $+$186.2 & $+$733.6 & $+$347.8 & $+$1123.6 \\
+$+$ ROS, no calibration & GB & $+$173.6 & $+$66.3 & $-$19.6 & $+$13.6 \\
+$+$ ROS, then isotonic & GB & $+$2.1 & $+$5.0 & $+$12.6 & $+$11.4 \\
+\midrule
+Preprocessing removed & Model & $\Delta$AUC & $\Delta C_{5}$ & $\Delta$AUC & $\Delta C_{5}$ \\
+\midrule
+No standardization & LR & $-$0.001 & $+$8.4 & $+$0.010 & $-$18.8 \\
+No standardization & KNN & $-$0.096* & $+$95.9 & $-$0.135* & $+$73.8 \\
+No standardization & MLP & $-$0.203* & $+$242.0 & $-$0.177* & $+$91.6 \\
+Undocumented codes kept & GB & 0.000 & $+$0.6 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

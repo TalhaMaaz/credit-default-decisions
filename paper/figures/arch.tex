@@ -1,0 +1,61 @@
+% System architecture (Fig. 1). Requires \usepackage{tikz} with libraries positioning, arrows.meta, fit, backgrounds.
+\definecolor{cgray}{HTML}{6B6B6B}\definecolor{cblue}{HTML}{1F6FC8}\definecolor{cteal}{HTML}{00876C}%
+\definecolor{corange}{HTML}{D9581A}%
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=4pt,width=3.5pt]},
+  stage/.style={draw=#1, fill=#1!6, rounded corners=2.5pt, line width=0.6pt,
+                minimum width=2.66cm, minimum height=1.85cm, text width=2.5cm, align=center, inner sep=2pt},
+  head/.style={fill=#1, text=white, rounded corners=2pt, font=\scriptsize\bfseries,
+               minimum width=2.66cm, minimum height=0.36cm, inner sep=1pt},
+  old/.style={draw=black!35, fill=black!4, rounded corners=2pt, dashed, line width=0.5pt,
+              minimum width=2.66cm, minimum height=0.62cm, text width=2.5cm, align=center, inner sep=1.5pt,
+              font=\scriptsize, text=black!65},
+  rq/.style={fill=white, draw=#1, rounded corners=5pt, font=\scriptsize\bfseries, text=#1,
+             inner sep=1.2pt, minimum width=0.75cm},
+  flow/.style={->, line width=0.8pt, black!70},
+  repl/.style={->, densely dotted, line width=0.5pt, black!45},
+  novel/.style={draw=corange, line width=1.1pt},
+]
+\def\gap{2.98cm}
+% ---------------------------------------------------------------- proposed pipeline (middle band)
+\node[stage=cgray]                    (s1) at (0,0)        {$\mathcal{D}{=}\{(\mathbf{x}_i,y_i,a_i)\}$\\[1pt]
+      Taiwan: $30{,}000\times 23$\\German: $1{,}000\times 48$\\$y{=}1$ default, $a$ group};
+\node[stage=cblue]                     (s2) at (\gap,0)     {5$\times$2 stratified CV\\inner 3-fold OOF\\resampling only\\inside training};
+\node[stage=cblue]                     (s3) at (2*\gap,0)   {score $s{=}f_\theta(\mathbf{x})$\\12 classifiers incl.\\glass-box EBM;\\default \& tuned};
+\node[stage=cteal]                     (s4) at (3*\gap,0)   {calibrated PD\\$\hat p{=}g(s)$\\Platt / isotonic\\fitted on OOF};
+\node[stage=cteal]                     (s5) at (4*\gap,0)   {cost ratio $k$\\refuse if\\$\hat p \ge 1/(1{+}k)$\\(Bayes rule)};
+\node[stage=corange, novel]            (s6) at (5*\gap,0)   {group thresholds $t_a$\\$\min \sum_a C_a(t_a)$\\s.t.\ EOD $\le\varepsilon$\\+ noise floor};
+\foreach \i/\t/\c in {1/Data/cgray, 2/Leakage-free protocol/cblue, 3/Score model/cblue, 4/Calibration/cteal,
+                     5/Cost-optimal decision/cteal, 6/CFT (proposed)/corange}
+  \node[head=\c, anchor=south] at (s\i.north) {\t};
+\foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s5/s6} \draw[flow] (\a.east) -- (\b.west);
+% decision output
+\node[draw=black!70, rounded corners=2pt, fill=white, font=\scriptsize, align=center, inner sep=2pt,
+      anchor=north] (out) at ([yshift=-0.22cm]s6.south) {decision $\delta(\mathbf{x},a)$\\accept / refuse};
+\draw[flow] (s6.south) -- (out.north);
+% research-question tags
+\foreach \i/\r/\c in {2/RQ1/cblue, 3/RQ2/cblue, 4/RQ3/cteal, 5/RQ4/cteal, 6/RQ5/corange}
+  \node[rq=\c, anchor=center] at ([yshift=0.02cm]s\i.south) {\r};
+% ---------------------------------------------------------------- common practice (top band)
+\node[old] (o1) at (0,2.05)        {one public data set};
+\node[old] (o2) at (\gap,2.05)     {over-sample all data,\\then split (leakage)};
+\node[old] (o3) at (2*\gap,2.05)   {pick the top model\\by weighted metrics};
+\node[old] (o4) at (3*\gap,2.05)   {raw or over-sampled\\scores used as PDs};
+\node[old] (o5) at (4*\gap,2.05)   {threshold chosen\\by F1 (0.27)};
+\node[old] (o6) at (5*\gap,2.05)   {fairness reported,\\not mitigated};
+\foreach \i in {1,...,6} \draw[repl] (o\i.south) -- ++(0,-0.3);
+\node[font=\scriptsize\itshape, text=black!55, anchor=south west] at ([yshift=0.02cm]o1.north west)
+      {Common practice in the case study~\cite{chang2025} (replaced below)};
+% ---------------------------------------------------------------- evaluation and audit (bottom band)
+\node[draw=black!55, fill=black!3, rounded corners=2.5pt, line width=0.5pt, minimum width=14.58cm,
+      minimum height=0.95cm, text width=14.33cm, align=left, font=\scriptsize, inner sep=3pt, anchor=north west]
+      (ev) at ([yshift=-0.55cm]s1.south west)
+      {\textbf{Evaluation and audit on untouched test folds.}\enspace
+       Ranking: AUC, PR-AUC $\;\cdot\;$ probabilities: Brier, ECE $\;\cdot\;$ decisions: cost per 1{,}000 clients
+       $\;\cdot\;$ fairness: EOD, proxy AUC, permutation noise floor $\;\cdot\;$ explanations: EBM shape functions, SHAP
+       $\;\cdot\;$ tests: Friedman, Wilcoxon--Holm, 5x2cv $t$ $\;\cdot\;$ ablation: one component removed at a time};
+\foreach \i in {2,...,5} \draw[repl, black!40] (s\i.south) ++(0,-0.18) -- ([yshift=0pt]s\i.south |- ev.north);
+% legend for the novel component
+\node[anchor=north east, font=\scriptsize, align=right] at ([yshift=-0.06cm]out.south -| s6.east)
+      {\tikz\draw[novel, rounded corners=1pt] (0,0) rectangle (0.32,0.2);~proposed};
+\end{tikzpicture}

@@ -1,0 +1,2737 @@
+{
+  "protocol": "nested random search, 20 candidates per model (LR: full grid of 10), inner 3-fold log-loss on the outer training half; best candidate refitted as in study_a; 5x2 CV",
+  "spaces": {
+    "LR": {
+      "C": [
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        100.0
+      ]
+    },
+    "RF": {
+      "n_estimators": [
+        300
+      ],
+      "max_depth": [
+        null,
+        6,
+        10,
+        16
+      ],
+      "min_samples_leaf": [
+        1,
+        5,
+        20,
+        50
+      ],
+      "max_features": [
+        "sqrt",
+        0.3,
+        0.5
+      ]
+    },
+    "GB": {
+      "n_estimators": [
+        100,
+        200,
+        400
+      ],
+      "learning_rate": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "max_depth": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "subsample": [
+        0.7,
+        0.85,
+        1.0
+      ],
+      "min_samples_leaf": [
+        1,
+        20,
+        50
+      ]
+    },
+    "LGBM_DEFAULT": {
+      "n_estimators": [
+        100,
+        200,
+        400,
+        800
+      ],
+      "learning_rate": [
+        0.01,
+        0.03,
+        0.05,
+        0.1
+      ],
+      "num_leaves": [
+        7,
+        15,
+        31,
+        63
+      ],
+      "min_child_samples": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "subsample": [
+        0.7,
+        0.85,
+        1.0
+      ],
+      "subsample_freq": [
+        1
+      ],
+      "colsample_bytree": [
+        0.6,
+        0.8,
+        1.0
+      ],
+      "reg_lambda": [
+        0.0,
+        1.0,
+        10.0
+      ]
+    },
+    "XGB": {
+      "n_estimators": [
+        100,
+        200,
+        400,
+        800
+      ],
+      "learning_rate": [
+        0.01,
+        0.03,
+        0.05,
+        0.1
+      ],
+      "max_depth": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "min_child_weight": [
+        1,
+        5,
+        10
+      ],
+      "subsample": [
+        0.7,
+        0.85,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.6,
+        0.8,
+        1.0
+      ],
+      "reg_lambda": [
+        1.0,
+        5.0,
+        10.0
+      ]
+    },
+    "EBM": {
+      "learning_rate": [
+        0.005,
+        0.01,
+        0.02,
+        0.04
+      ],
+      "interactions": [
+        0,
+        5,
+        10,
+        20
+      ],
+      "min_samples_leaf": [
+        2,
+        4,
+        10,
+        20
+      ],
+      "max_leaves": [
+        2,
+        3,
+        4
+      ],
+      "max_bins": [
+        128,
+        256,
+        512
+      ]
+    }
+  },
+  "taiwan": {
+    "models": {
+      "LR": {
+        "default": {
+          "AUC": {
+            "mean": 0.7223908677915329,
+            "sd": 0.005052692693833736
+          },
+          "PR_AUC": {
+            "mean": 0.5029879961855992,
+            "sd": 0.006979797180749106
+          },
+          "Brier_raw": {
+            "mean": 0.1450481740973112,
+            "sd": 0.0007848160510944985
+          },
+          "Brier_iso": {
+            "mean": 0.14107221275633938,
+            "sd": 0.0010156097829576607
+          },
+          "ECE_raw": {
+            "mean": 0.05056158281090256,
+            "sd": 0.00244299896510766
+          },
+          "ECE_iso": {
+            "mean": 0.008700284170873982,
+            "sd": 0.001681730848154797
+          },
+          "_auc_folds": [
+            0.7170476487683096,
+            0.7279178623310784,
+            0.7160577459601274,
+            0.7278423222426655,
+            0.7209466705551237,
+            0.7251653703595348,
+            0.7266946959609477,
+            0.7179845470984713,
+            0.727272765971543,
+            0.7169790486675276
+          ],
+          "cost_k5": {
+            "thr_0.5": 862.6466666666665,
+            "F1_threshold_from_train": 658.52,
+            "bayes_1/(1+k)_on_raw": 684.68,
+            "bayes_1/(1+k)_on_platt": 687.2533333333333,
+            "bayes_1/(1+k)_on_isotonic": 629.6800000000001,
+            "refuse_all": 778.8,
+            "ROS_then_bayes_1/(1+k)": 756.5,
+            "ROS_isotonic_then_bayes": 628.0200000000001
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 629.6800000000001,
+            "sd": 10.209547697989894
+          },
+          "cost_k10": {
+            "thr_0.5": 1703.9133333333334,
+            "F1_threshold_from_train": 1222.753333333333,
+            "bayes_1/(1+k)_on_raw": 816.0866666666667,
+            "bayes_1/(1+k)_on_platt": 813.74,
+            "bayes_1/(1+k)_on_isotonic": 778.1733333333334,
+            "refuse_all": 778.8,
+            "ROS_then_bayes_1/(1+k)": 777.9533333333333,
+            "ROS_isotonic_then_bayes": 777.7866666666666
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 778.1733333333334,
+            "sd": 4.6102623047412905
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7220852632432766,
+            "sd": 0.0049153133756833734
+          },
+          "PR_AUC": {
+            "mean": 0.5027843797699928,
+            "sd": 0.00675081602943693
+          },
+          "Brier_raw": {
+            "mean": 0.1452000236595116,
+            "sd": 0.0007380422941420439
+          },
+          "Brier_iso": {
+            "mean": 0.14106157826467902,
+            "sd": 0.0010199371471062474
+          },
+          "ECE_raw": {
+            "mean": 0.05125296789735899,
+            "sd": 0.00265350248366867
+          },
+          "ECE_iso": {
+            "mean": 0.009177966470011246,
+            "sd": 0.002897892487428187
+          },
+          "_auc_folds": [
+            0.7169553391930564,
+            0.7274162482808696,
+            0.7159844762022405,
+            0.7276844310742615,
+            0.7201910890765214,
+            0.7243816935406724,
+            0.726313615822305,
+            0.7179995364397853,
+            0.7269966628205204,
+            0.7169295399825328
+          ],
+          "cost_k5": {
+            "thr_0.5": 872.6866666666667,
+            "F1_threshold_from_train": 659.2933333333334,
+            "bayes_1/(1+k)_on_raw": 686.9399999999999,
+            "bayes_1/(1+k)_on_platt": 686.0066666666667,
+            "bayes_1/(1+k)_on_isotonic": 629.0600000000001,
+            "refuse_all": 778.8
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 629.0600000000001,
+            "sd": 7.388509597616706
+          },
+          "cost_k10": {
+            "thr_0.5": 1725.1866666666665,
+            "F1_threshold_from_train": 1226.8600000000001,
+            "bayes_1/(1+k)_on_raw": 815.1866666666667,
+            "bayes_1/(1+k)_on_platt": 815.9333333333334,
+            "bayes_1/(1+k)_on_isotonic": 777.5466666666669,
+            "refuse_all": 778.8
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 777.5466666666669,
+            "sd": 1.7068634145851649
+          }
+        },
+        "delta_AUC": -0.0003056045482563441,
+        "p_auc_tuned_vs_default": 0.00390625,
+        "delta_cost_k5_bayes_iso": -0.6200000000000045,
+        "p_cost_k5_tuned_vs_default": 0.76953125,
+        "chosen_params_by_fold": [
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.01
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.01
+          },
+          {
+            "C": 0.01
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.01
+          }
+        ]
+      },
+      "RF": {
+        "default": {
+          "AUC": {
+            "mean": 0.7624362191917438,
+            "sd": 0.0028568342001305705
+          },
+          "PR_AUC": {
+            "mean": 0.5309392926197287,
+            "sd": 0.005151512381593288
+          },
+          "Brier_raw": {
+            "mean": 0.13888358423709418,
+            "sd": 0.000780080207020318
+          },
+          "Brier_iso": {
+            "mean": 0.13820654832373985,
+            "sd": 0.0007067652772229806
+          },
+          "ECE_raw": {
+            "mean": 0.024636457405714282,
+            "sd": 0.0018513350310826395
+          },
+          "ECE_iso": {
+            "mean": 0.007776823473402086,
+            "sd": 0.0022078293257244462
+          },
+          "_auc_folds": [
+            0.7610090778134116,
+            0.7648328304035235,
+            0.7623554483133973,
+            0.7668092305240987,
+            0.7583556677098836,
+            0.7623498111858977,
+            0.7612001338669436,
+            0.7633256663239499,
+            0.7657558100596076,
+            0.7583685157167243
+          ],
+          "cost_k5": {
+            "thr_0.5": 736.1400000000001,
+            "F1_threshold_from_train": 629.2466666666667,
+            "bayes_1/(1+k)_on_raw": 588.1133333333335,
+            "bayes_1/(1+k)_on_platt": 588.1333333333333,
+            "bayes_1/(1+k)_on_isotonic": 582.9266666666666,
+            "refuse_all": 778.8,
+            "paper_threshold": 587.7933333333333,
+            "ROS_then_bayes_1/(1+k)": 604.2533333333333,
+            "ROS_isotonic_then_bayes": 583.9333333333333
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 582.9266666666666,
+            "sd": 7.275424555937333
+          },
+          "cost_k10": {
+            "thr_0.5": 1425.54,
+            "F1_threshold_from_train": 1153.9466666666667,
+            "bayes_1/(1+k)_on_raw": 740.6000000000001,
+            "bayes_1/(1+k)_on_platt": 732.38,
+            "bayes_1/(1+k)_on_isotonic": 735.1533333333333,
+            "refuse_all": 778.8,
+            "paper_threshold": 993.6266666666667,
+            "ROS_then_bayes_1/(1+k)": 732.7133333333334,
+            "ROS_isotonic_then_bayes": 734.2666666666667
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 735.1533333333333,
+            "sd": 8.621995987868155
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7822294999215188,
+            "sd": 0.0028825452645751762
+          },
+          "PR_AUC": {
+            "mean": 0.555833139431445,
+            "sd": 0.004590386964753951
+          },
+          "Brier_raw": {
+            "mean": 0.13423351678245218,
+            "sd": 0.0005660953746717143
+          },
+          "Brier_iso": {
+            "mean": 0.1343605746446606,
+            "sd": 0.0006616021940126414
+          },
+          "ECE_raw": {
+            "mean": 0.010719087147490541,
+            "sd": 0.004123285636759748
+          },
+          "ECE_iso": {
+            "mean": 0.008752101743719484,
+            "sd": 0.0019693316197605015
+          },
+          "_auc_folds": [
+            0.7831791778906133,
+            0.782282319935184,
+            0.7809676179661161,
+            0.7846197542078255,
+            0.7781543688537896,
+            0.7866202636906349,
+            0.7782650990653566,
+            0.7827204421282944,
+            0.7854076491976084,
+            0.7800783062797652
+          ],
+          "cost_k5": {
+            "thr_0.5": 745.9533333333333,
+            "F1_threshold_from_train": 591.0666666666668,
+            "bayes_1/(1+k)_on_raw": 554.3133333333333,
+            "bayes_1/(1+k)_on_platt": 552.9,
+            "bayes_1/(1+k)_on_isotonic": 555.9066666666666,
+            "refuse_all": 778.8,
+            "paper_threshold": 573.4266666666666
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 555.9066666666666,
+            "sd": 5.514622537254483
+          },
+          "cost_k10": {
+            "thr_0.5": 1453.4866666666665,
+            "F1_threshold_from_train": 1068.0,
+            "bayes_1/(1+k)_on_raw": 694.4733333333335,
+            "bayes_1/(1+k)_on_platt": 695.5933333333334,
+            "bayes_1/(1+k)_on_isotonic": 695.5933333333335,
+            "refuse_all": 778.8,
+            "paper_threshold": 1008.7266666666667
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 695.5933333333335,
+            "sd": 7.324401968593139
+          }
+        },
+        "delta_AUC": 0.019793280729775042,
+        "p_auc_tuned_vs_default": 0.001953125,
+        "delta_cost_k5_bayes_iso": -27.019999999999982,
+        "p_cost_k5_tuned_vs_default": 0.001953125,
+        "chosen_params_by_fold": [
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 20,
+            "max_features": 0.3,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 20,
+            "max_features": 0.3,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 20,
+            "max_features": 0.3,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 50,
+            "max_features": 0.3,
+            "max_depth": 16
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 50,
+            "max_features": 0.3,
+            "max_depth": 16
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 50,
+            "max_features": 0.3,
+            "max_depth": 16
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 20,
+            "max_features": 0.3,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 20,
+            "max_features": 0.3,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 20,
+            "max_features": 0.3,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 50,
+            "max_features": 0.3,
+            "max_depth": 16
+          }
+        ]
+      },
+      "GB": {
+        "default": {
+          "AUC": {
+            "mean": 0.7800825566996991,
+            "sd": 0.002983852810332448
+          },
+          "PR_AUC": {
+            "mean": 0.5520964605680578,
+            "sd": 0.0044069126477057794
+          },
+          "Brier_raw": {
+            "mean": 0.13445916113620104,
+            "sd": 0.0006111325912102332
+          },
+          "Brier_iso": {
+            "mean": 0.13463746328455312,
+            "sd": 0.0006432996093327547
+          },
+          "ECE_raw": {
+            "mean": 0.00881024373647529,
+            "sd": 0.002368470388816609
+          },
+          "ECE_iso": {
+            "mean": 0.009406951489003662,
+            "sd": 0.002924027272797401
+          },
+          "_auc_folds": [
+            0.7801251060476548,
+            0.7795462620607441,
+            0.7791575195565756,
+            0.7833036461817839,
+            0.7774072366166337,
+            0.7827623400461846,
+            0.7762320309788664,
+            0.7822153193854546,
+            0.7842149000966852,
+            0.7758612060264066
+          ],
+          "cost_k5": {
+            "thr_0.5": 740.64,
+            "F1_threshold_from_train": 590.96,
+            "bayes_1/(1+k)_on_raw": 552.9666666666666,
+            "bayes_1/(1+k)_on_platt": 553.2133333333334,
+            "bayes_1/(1+k)_on_isotonic": 554.46,
+            "refuse_all": 778.8,
+            "paper_threshold": 595.5866666666667,
+            "ROS_then_bayes_1/(1+k)": 728.0866666666667,
+            "ROS_isotonic_then_bayes": 556.5333333333333
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 554.46,
+            "sd": 7.495147401345834
+          },
+          "cost_k10": {
+            "thr_0.5": 1442.2066666666665,
+            "F1_threshold_from_train": 1063.6266666666666,
+            "bayes_1/(1+k)_on_raw": 705.8066666666667,
+            "bayes_1/(1+k)_on_platt": 707.2533333333333,
+            "bayes_1/(1+k)_on_isotonic": 708.6466666666666,
+            "refuse_all": 778.8,
+            "paper_threshold": 1079.0866666666666,
+            "ROS_then_bayes_1/(1+k)": 774.9799999999999,
+            "ROS_isotonic_then_bayes": 713.6266666666668
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 708.6466666666666,
+            "sd": 8.161944212829026
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7819420451178658,
+            "sd": 0.003006142600812998
+          },
+          "PR_AUC": {
+            "mean": 0.555692728423586,
+            "sd": 0.005223123820628261
+          },
+          "Brier_raw": {
+            "mean": 0.13411395820275487,
+            "sd": 0.000686367046499388
+          },
+          "Brier_iso": {
+            "mean": 0.1343015399763176,
+            "sd": 0.0007728644646706618
+          },
+          "ECE_raw": {
+            "mean": 0.010220049249169081,
+            "sd": 0.0017122198821264173
+          },
+          "ECE_iso": {
+            "mean": 0.009192239206669789,
+            "sd": 0.001874563566588937
+          },
+          "_auc_folds": [
+            0.7811896588714868,
+            0.7806504811707558,
+            0.7803160460047394,
+            0.7844225966410048,
+            0.7787326323584638,
+            0.7862777662713298,
+            0.778830075976611,
+            0.7853225892005123,
+            0.7850069874581781,
+            0.7786716172255757
+          ],
+          "cost_k5": {
+            "thr_0.5": 738.2266666666667,
+            "F1_threshold_from_train": 597.8799999999999,
+            "bayes_1/(1+k)_on_raw": 549.5466666666666,
+            "bayes_1/(1+k)_on_platt": 549.3666666666666,
+            "bayes_1/(1+k)_on_isotonic": 553.24,
+            "refuse_all": 778.8,
+            "paper_threshold": 593.1466666666666
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 553.24,
+            "sd": 9.073156718557545
+          },
+          "cost_k10": {
+            "thr_0.5": 1437.2599999999998,
+            "F1_threshold_from_train": 1088.2133333333334,
+            "bayes_1/(1+k)_on_raw": 702.1733333333332,
+            "bayes_1/(1+k)_on_platt": 702.2266666666667,
+            "bayes_1/(1+k)_on_isotonic": 703.5266666666669,
+            "refuse_all": 778.8,
+            "paper_threshold": 1074.78
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 703.5266666666669,
+            "sd": 8.415825773908956
+          }
+        },
+        "delta_AUC": 0.0018594884181667437,
+        "p_auc_tuned_vs_default": 0.001953125,
+        "delta_cost_k5_bayes_iso": -1.2200000000000273,
+        "p_cost_k5_tuned_vs_default": 0.22265625,
+        "chosen_params_by_fold": [
+          {
+            "subsample": 0.7,
+            "n_estimators": 400,
+            "min_samples_leaf": 50,
+            "max_depth": 2,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          }
+        ]
+      },
+      "LGBM": {
+        "default": {
+          "AUC": {
+            "mean": 0.7763015172825299,
+            "sd": 0.002770224198268226
+          },
+          "PR_AUC": {
+            "mean": 0.5498245448370125,
+            "sd": 0.003389530665979371
+          },
+          "Brier_raw": {
+            "mean": 0.1354546112511879,
+            "sd": 0.0006781358862194868
+          },
+          "Brier_iso": {
+            "mean": 0.13550527313725413,
+            "sd": 0.0006993559499880711
+          },
+          "ECE_raw": {
+            "mean": 0.01313313231553842,
+            "sd": 0.001684879013886924
+          },
+          "ECE_iso": {
+            "mean": 0.009780243753513716,
+            "sd": 0.0023201900839393916
+          },
+          "_auc_folds": [
+            0.7754920709222362,
+            0.7743369757690719,
+            0.7721252868485222,
+            0.7784189526573135,
+            0.776377977112798,
+            0.7793660545752371,
+            0.7741308787758047,
+            0.7762962323142542,
+            0.7814788035234291,
+            0.7749919403266325
+          ],
+          "cost_k5": {
+            "thr_0.5": 741.3399999999999,
+            "F1_threshold_from_train": 595.52,
+            "bayes_1/(1+k)_on_raw": 558.6600000000001,
+            "bayes_1/(1+k)_on_platt": 560.5799999999999,
+            "bayes_1/(1+k)_on_isotonic": 559.3066666666666,
+            "refuse_all": 778.8,
+            "ROS_then_bayes_1/(1+k)": 654.7333333333332,
+            "ROS_isotonic_then_bayes": 560.3533333333332
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 559.3066666666666,
+            "sd": 6.388430901458996
+          },
+          "cost_k10": {
+            "thr_0.5": 1441.8733333333334,
+            "F1_threshold_from_train": 1070.8533333333332,
+            "bayes_1/(1+k)_on_raw": 715.8,
+            "bayes_1/(1+k)_on_platt": 712.7266666666667,
+            "bayes_1/(1+k)_on_isotonic": 718.4933333333333,
+            "refuse_all": 778.8,
+            "ROS_then_bayes_1/(1+k)": 748.3533333333332,
+            "ROS_isotonic_then_bayes": 721.26
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 718.4933333333333,
+            "sd": 6.920158422506846
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7837132060689237,
+            "sd": 0.0031117357723516727
+          },
+          "PR_AUC": {
+            "mean": 0.5589370130358973,
+            "sd": 0.0049164204377232625
+          },
+          "Brier_raw": {
+            "mean": 0.13380497971843325,
+            "sd": 0.0005696332259904528
+          },
+          "Brier_iso": {
+            "mean": 0.13394892830431782,
+            "sd": 0.0006349086648760401
+          },
+          "ECE_raw": {
+            "mean": 0.009641470447953597,
+            "sd": 0.0029790702971306503
+          },
+          "ECE_iso": {
+            "mean": 0.009240580105729274,
+            "sd": 0.001867377375359941
+          },
+          "_auc_folds": [
+            0.7844265826190306,
+            0.7828912458015654,
+            0.7826423995164609,
+            0.7852404187149951,
+            0.7794230063324677,
+            0.7874553325368601,
+            0.780320702762239,
+            0.7869299574137592,
+            0.7876526062001282,
+            0.7801498087917311
+          ],
+          "cost_k5": {
+            "thr_0.5": 745.0200000000001,
+            "F1_threshold_from_train": 586.5999999999999,
+            "bayes_1/(1+k)_on_raw": 549.8333333333334,
+            "bayes_1/(1+k)_on_platt": 549.04,
+            "bayes_1/(1+k)_on_isotonic": 552.38,
+            "refuse_all": 778.8
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 552.38,
+            "sd": 9.584197384558221
+          },
+          "cost_k10": {
+            "thr_0.5": 1452.6533333333332,
+            "F1_threshold_from_train": 1055.4333333333334,
+            "bayes_1/(1+k)_on_raw": 697.3199999999999,
+            "bayes_1/(1+k)_on_platt": 697.3666666666666,
+            "bayes_1/(1+k)_on_isotonic": 697.6666666666666,
+            "refuse_all": 778.8
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 697.6666666666666,
+            "sd": 6.98244712842387
+          }
+        },
+        "delta_AUC": 0.007411688786393755,
+        "p_auc_tuned_vs_default": 0.001953125,
+        "delta_cost_k5_bayes_iso": -6.92666666666662,
+        "p_cost_k5_tuned_vs_default": 0.048828125,
+        "chosen_params_by_fold": [
+          {
+            "subsample_freq": 1,
+            "subsample": 0.85,
+            "reg_lambda": 1.0,
+            "num_leaves": 15,
+            "n_estimators": 200,
+            "min_child_samples": 20,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.6
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.85,
+            "reg_lambda": 1.0,
+            "num_leaves": 15,
+            "n_estimators": 200,
+            "min_child_samples": 20,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.6
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.85,
+            "reg_lambda": 1.0,
+            "num_leaves": 15,
+            "n_estimators": 200,
+            "min_child_samples": 20,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.6
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 15,
+            "n_estimators": 400,
+            "min_child_samples": 10,
+            "learning_rate": 0.01,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 15,
+            "n_estimators": 400,
+            "min_child_samples": 10,
+            "learning_rate": 0.01,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.85,
+            "reg_lambda": 1.0,
+            "num_leaves": 15,
+            "n_estimators": 200,
+            "min_child_samples": 20,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.6
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 15,
+            "n_estimators": 400,
+            "min_child_samples": 10,
+            "learning_rate": 0.01,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 15,
+            "n_estimators": 400,
+            "min_child_samples": 10,
+            "learning_rate": 0.01,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 15,
+            "n_estimators": 400,
+            "min_child_samples": 10,
+            "learning_rate": 0.01,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.85,
+            "reg_lambda": 1.0,
+            "num_leaves": 15,
+            "n_estimators": 200,
+            "min_child_samples": 20,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.6
+          }
+        ]
+      },
+      "XGB": {
+        "default": {
+          "AUC": {
+            "mean": 0.7564678904573776,
+            "sd": 0.0029571596282413682
+          },
+          "PR_AUC": {
+            "mean": 0.5216351458271891,
+            "sd": 0.003213434637894948
+          },
+          "Brier_raw": {
+            "mean": 0.14327336996793746,
+            "sd": 0.0006785832436920831
+          },
+          "Brier_iso": {
+            "mean": 0.14078487190423278,
+            "sd": 0.0005186244264245485
+          },
+          "ECE_raw": {
+            "mean": 0.04566576339155436,
+            "sd": 0.002828243371539056
+          },
+          "ECE_iso": {
+            "mean": 0.012424794048711696,
+            "sd": 0.004146212592433634
+          },
+          "_auc_folds": [
+            0.7548414669472382,
+            0.7571770823755376,
+            0.7531729804042613,
+            0.75478635983356,
+            0.7567140768438774,
+            0.7563347639511554,
+            0.7559469115197499,
+            0.7596476276748751,
+            0.7628525862005803,
+            0.7532050488229419
+          ],
+          "cost_k5": {
+            "thr_0.5": 750.26,
+            "F1_threshold_from_train": 625.3733333333333,
+            "bayes_1/(1+k)_on_raw": 585.0199999999999,
+            "bayes_1/(1+k)_on_platt": 594.8066666666666,
+            "bayes_1/(1+k)_on_isotonic": 586.7133333333334,
+            "refuse_all": 778.8,
+            "ROS_then_bayes_1/(1+k)": 611.6933333333334,
+            "ROS_isotonic_then_bayes": 597.4933333333333
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 586.7133333333334,
+            "sd": 7.029957062194353
+          },
+          "cost_k10": {
+            "thr_0.5": 1451.1933333333332,
+            "F1_threshold_from_train": 1112.6399999999999,
+            "bayes_1/(1+k)_on_raw": 797.9333333333333,
+            "bayes_1/(1+k)_on_platt": 738.6866666666667,
+            "bayes_1/(1+k)_on_isotonic": 742.8933333333333,
+            "refuse_all": 778.8,
+            "ROS_then_bayes_1/(1+k)": 750.8399999999999,
+            "ROS_isotonic_then_bayes": 756.2333333333333
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 742.8933333333333,
+            "sd": 7.62038850634627
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7826547934571965,
+            "sd": 0.0030402895255831792
+          },
+          "PR_AUC": {
+            "mean": 0.5578478316849994,
+            "sd": 0.004946422758789406
+          },
+          "Brier_raw": {
+            "mean": 0.1338873416185379,
+            "sd": 0.0006087845970277431
+          },
+          "Brier_iso": {
+            "mean": 0.13406693680606024,
+            "sd": 0.0006306890712923192
+          },
+          "ECE_raw": {
+            "mean": 0.00928831941296657,
+            "sd": 0.003109614391612012
+          },
+          "ECE_iso": {
+            "mean": 0.009170033823028103,
+            "sd": 0.0031579533491841783
+          },
+          "_auc_folds": [
+            0.7834752754297917,
+            0.7814882718336912,
+            0.7807560257410076,
+            0.7849915079318641,
+            0.7784620631380984,
+            0.7850957883408003,
+            0.7801426753100213,
+            0.7865753343655082,
+            0.786443848689075,
+            0.7791171437921063
+          ],
+          "cost_k5": {
+            "thr_0.5": 743.4933333333332,
+            "F1_threshold_from_train": 589.2533333333333,
+            "bayes_1/(1+k)_on_raw": 549.9,
+            "bayes_1/(1+k)_on_platt": 550.0400000000001,
+            "bayes_1/(1+k)_on_isotonic": 550.2866666666666,
+            "refuse_all": 778.8
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 550.2866666666666,
+            "sd": 6.919790905283154
+          },
+          "cost_k10": {
+            "thr_0.5": 1449.1933333333334,
+            "F1_threshold_from_train": 1061.0866666666666,
+            "bayes_1/(1+k)_on_raw": 700.5466666666667,
+            "bayes_1/(1+k)_on_platt": 699.9999999999999,
+            "bayes_1/(1+k)_on_isotonic": 699.9666666666668,
+            "refuse_all": 778.8
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 699.9666666666668,
+            "sd": 10.21305144181143
+          }
+        },
+        "delta_AUC": 0.02618690299981885,
+        "p_auc_tuned_vs_default": 0.001953125,
+        "delta_cost_k5_bayes_iso": -36.42666666666673,
+        "p_cost_k5_tuned_vs_default": 0.001953125,
+        "chosen_params_by_fold": [
+          {
+            "subsample": 0.85,
+            "reg_lambda": 5.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 1.0
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 5.0,
+            "n_estimators": 100,
+            "min_child_weight": 5,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.85,
+            "reg_lambda": 1.0,
+            "n_estimators": 800,
+            "min_child_weight": 10,
+            "max_depth": 4,
+            "learning_rate": 0.01,
+            "colsample_bytree": 1.0
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 5.0,
+            "n_estimators": 100,
+            "min_child_weight": 1,
+            "max_depth": 6,
+            "learning_rate": 0.05,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.85,
+            "reg_lambda": 1.0,
+            "n_estimators": 800,
+            "min_child_weight": 10,
+            "max_depth": 4,
+            "learning_rate": 0.01,
+            "colsample_bytree": 1.0
+          }
+        ]
+      },
+      "EBM": {
+        "default": {
+          "AUC": {
+            "mean": 0.7813844777398736,
+            "sd": 0.0029735148070402805
+          },
+          "PR_AUC": {
+            "mean": 0.5518321943777897,
+            "sd": 0.0049779902649357
+          },
+          "Brier_raw": {
+            "mean": 0.13443959094244118,
+            "sd": 0.0005163588081908788
+          },
+          "Brier_iso": {
+            "mean": 0.1344845598240961,
+            "sd": 0.0005945889931200729
+          },
+          "ECE_raw": {
+            "mean": 0.010895240559623962,
+            "sd": 0.0029839877228158714
+          },
+          "ECE_iso": {
+            "mean": 0.010061739775708236,
+            "sd": 0.00237126204981167
+          },
+          "_auc_folds": [
+            0.7825732834314685,
+            0.7791245223663159,
+            0.7797242121153299,
+            0.7826111566725169,
+            0.7782887956402224,
+            0.785036050268833,
+            0.779161286241312,
+            0.7848735668409559,
+            0.7850147788197563,
+            0.7774371250020252
+          ],
+          "cost_k5": {
+            "thr_0.5": 751.1866666666666,
+            "F1_threshold_from_train": 584.6066666666668,
+            "bayes_1/(1+k)_on_raw": 549.6800000000001,
+            "bayes_1/(1+k)_on_platt": 549.6133333333335,
+            "bayes_1/(1+k)_on_isotonic": 548.5200000000001,
+            "refuse_all": 778.8
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 548.5200000000001,
+            "sd": 6.426242494070113
+          },
+          "cost_k10": {
+            "thr_0.5": 1465.3866666666668,
+            "F1_threshold_from_train": 1046.8733333333334,
+            "bayes_1/(1+k)_on_raw": 709.3533333333332,
+            "bayes_1/(1+k)_on_platt": 709.72,
+            "bayes_1/(1+k)_on_isotonic": 710.3933333333332,
+            "refuse_all": 778.8
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 710.3933333333332,
+            "sd": 12.101564025027999
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7816549308637916,
+            "sd": 0.003163854651750376
+          },
+          "PR_AUC": {
+            "mean": 0.5524252074487819,
+            "sd": 0.005986259062661121
+          },
+          "Brier_raw": {
+            "mean": 0.1343141309108125,
+            "sd": 0.000612857437770824
+          },
+          "Brier_iso": {
+            "mean": 0.13440154765467988,
+            "sd": 0.0006207328493467305
+          },
+          "ECE_raw": {
+            "mean": 0.00965758610923262,
+            "sd": 0.002607269082974857
+          },
+          "ECE_iso": {
+            "mean": 0.009366828904996034,
+            "sd": 0.0017300883878660445
+          },
+          "_auc_folds": [
+            0.7819333082152219,
+            0.7793399457741874,
+            0.7796377847600761,
+            0.783666499178192,
+            0.7784783682391492,
+            0.7859132234266326,
+            0.7778142836606685,
+            0.7851120289438247,
+            0.7855447720015409,
+            0.7791090944384229
+          ],
+          "cost_k5": {
+            "thr_0.5": 748.1,
+            "F1_threshold_from_train": 587.72,
+            "bayes_1/(1+k)_on_raw": 551.6933333333333,
+            "bayes_1/(1+k)_on_platt": 551.76,
+            "bayes_1/(1+k)_on_isotonic": 551.46,
+            "refuse_all": 778.8
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 551.46,
+            "sd": 6.237318987205015
+          },
+          "cost_k10": {
+            "thr_0.5": 1458.3,
+            "F1_threshold_from_train": 1058.8866666666668,
+            "bayes_1/(1+k)_on_raw": 703.6066666666667,
+            "bayes_1/(1+k)_on_platt": 704.1933333333334,
+            "bayes_1/(1+k)_on_isotonic": 705.3666666666668,
+            "refuse_all": 778.8
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 705.3666666666668,
+            "sd": 9.496315074806644
+          }
+        },
+        "delta_AUC": 0.0002704531239179353,
+        "p_auc_tuned_vs_default": 0.275390625,
+        "delta_cost_k5_bayes_iso": 2.939999999999941,
+        "p_cost_k5_tuned_vs_default": 0.064453125,
+        "chosen_params_by_fold": [
+          {
+            "min_samples_leaf": 10,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.01,
+            "interactions": 10
+          },
+          {
+            "min_samples_leaf": 10,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.01,
+            "interactions": 10
+          },
+          {
+            "min_samples_leaf": 10,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.01,
+            "interactions": 10
+          },
+          {
+            "min_samples_leaf": 2,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.02,
+            "interactions": 20
+          },
+          {
+            "min_samples_leaf": 2,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.02,
+            "interactions": 20
+          },
+          {
+            "min_samples_leaf": 10,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.01,
+            "interactions": 10
+          },
+          {
+            "min_samples_leaf": 2,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.02,
+            "interactions": 10
+          },
+          {
+            "min_samples_leaf": 2,
+            "max_leaves": 4,
+            "max_bins": 512,
+            "learning_rate": 0.01,
+            "interactions": 10
+          },
+          {
+            "min_samples_leaf": 10,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.01,
+            "interactions": 10
+          },
+          {
+            "min_samples_leaf": 2,
+            "max_leaves": 4,
+            "max_bins": 256,
+            "learning_rate": 0.02,
+            "interactions": 20
+          }
+        ]
+      }
+    },
+    "summary": {
+      "ranking_tuned_auc": [
+        "LGBM",
+        "XGB",
+        "RF",
+        "GB",
+        "EBM",
+        "LR"
+      ],
+      "t52_tuned_EBM_vs_GB_auc": {
+        "t": 1.0627515518260355,
+        "p": 0.33650549828166954
+      },
+      "t52_tuned_best_vs_others_auc": {
+        "XGB": {
+          "t": 1.3585158509489632,
+          "p": 0.23237672255337968
+        },
+        "RF": {
+          "t": 1.1855852959697122,
+          "p": 0.2890542499754603
+        },
+        "GB": {
+          "t": 4.632754759738951,
+          "p": 0.005669650304151141
+        },
+        "EBM": {
+          "t": 3.479010689001484,
+          "p": 0.01767750173538942
+        },
+        "LR": {
+          "t": 9.833372667709012,
+          "p": 0.00018528262596950674
+        }
+      },
+      "tuned_EBM_beats_GB_folds": 3
+    }
+  },
+  "german": {
+    "models": {
+      "LR": {
+        "default": {
+          "AUC": {
+            "mean": 0.7623314285714287,
+            "sd": 0.019805290960059053
+          },
+          "PR_AUC": {
+            "mean": 0.5781749686852864,
+            "sd": 0.02574674999689011
+          },
+          "Brier_raw": {
+            "mean": 0.17770522345888762,
+            "sd": 0.009959992105581393
+          },
+          "Brier_iso": {
+            "mean": 0.17538475007712725,
+            "sd": 0.006410774767341355
+          },
+          "ECE_raw": {
+            "mean": 0.07939670907854945,
+            "sd": 0.023893513357331704
+          },
+          "ECE_iso": {
+            "mean": 0.050203663633602666,
+            "sd": 0.018379583080954883
+          },
+          "_auc_folds": [
+            0.7436380952380953,
+            0.7868380952380952,
+            0.792095238095238,
+            0.7406285714285714,
+            0.7512571428571428,
+            0.7615809523809525,
+            0.7802666666666667,
+            0.7599238095238096,
+            0.7359619047619047,
+            0.7711238095238095
+          ],
+          "cost_k5": {
+            "thr_0.5": 872.0,
+            "F1_threshold_from_train": 624.2,
+            "bayes_1/(1+k)_on_raw": 590.0,
+            "bayes_1/(1+k)_on_platt": 597.8,
+            "bayes_1/(1+k)_on_isotonic": 586.4,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 586.6,
+            "ROS_isotonic_then_bayes": 602.8
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 586.4,
+            "sd": 38.72179977451692
+          },
+          "cost_k10": {
+            "thr_0.5": 1641.0,
+            "F1_threshold_from_train": 980.2,
+            "bayes_1/(1+k)_on_raw": 732.6,
+            "bayes_1/(1+k)_on_platt": 685.4,
+            "bayes_1/(1+k)_on_isotonic": 693.2,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 695.8,
+            "ROS_isotonic_then_bayes": 696.8
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 693.2,
+            "sd": 33.694048271006096
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7684609523809524,
+            "sd": 0.014908763396120793
+          },
+          "PR_AUC": {
+            "mean": 0.5736303313362205,
+            "sd": 0.024091160522216763
+          },
+          "Brier_raw": {
+            "mean": 0.1730242451747089,
+            "sd": 0.004497228513351009
+          },
+          "Brier_iso": {
+            "mean": 0.17365962280216882,
+            "sd": 0.005252258232559032
+          },
+          "ECE_raw": {
+            "mean": 0.052150401086327604,
+            "sd": 0.018569638980208535
+          },
+          "ECE_iso": {
+            "mean": 0.0442472390284694,
+            "sd": 0.011758779947936213
+          },
+          "_auc_folds": [
+            0.7591619047619047,
+            0.7808761904761905,
+            0.7761904761904762,
+            0.7552571428571428,
+            0.7690666666666667,
+            0.7524761904761905,
+            0.7973904761904762,
+            0.7704,
+            0.7488000000000001,
+            0.7749904761904761
+          ],
+          "cost_k5": {
+            "thr_0.5": 1044.2,
+            "F1_threshold_from_train": 627.6,
+            "bayes_1/(1+k)_on_raw": 577.4,
+            "bayes_1/(1+k)_on_platt": 572.6,
+            "bayes_1/(1+k)_on_isotonic": 570.4,
+            "refuse_all": 700.0
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 570.4,
+            "sd": 23.604142762565125
+          },
+          "cost_k10": {
+            "thr_0.5": 2024.2,
+            "F1_threshold_from_train": 1002.6,
+            "bayes_1/(1+k)_on_raw": 665.6,
+            "bayes_1/(1+k)_on_platt": 655.2,
+            "bayes_1/(1+k)_on_isotonic": 656.4,
+            "refuse_all": 700.0
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 656.4,
+            "sd": 72.9310176353884
+          }
+        },
+        "delta_AUC": 0.006129523809523696,
+        "p_auc_tuned_vs_default": 0.16015625,
+        "delta_cost_k5_bayes_iso": -16.0,
+        "p_cost_k5_tuned_vs_default": 0.1640625,
+        "chosen_params_by_fold": [
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.01
+          },
+          {
+            "C": 0.1
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.01
+          },
+          {
+            "C": 0.03
+          },
+          {
+            "C": 0.1
+          },
+          {
+            "C": 0.03
+          }
+        ]
+      },
+      "RF": {
+        "default": {
+          "AUC": {
+            "mean": 0.7684028571428572,
+            "sd": 0.014218567451324025
+          },
+          "PR_AUC": {
+            "mean": 0.5819213956623442,
+            "sd": 0.022912926232576698
+          },
+          "Brier_raw": {
+            "mean": 0.1713046600000022,
+            "sd": 0.003768490508354467
+          },
+          "Brier_iso": {
+            "mean": 0.17399652086934436,
+            "sd": 0.005436802050794796
+          },
+          "ECE_raw": {
+            "mean": 0.03909400219999999,
+            "sd": 0.005345037380433172
+          },
+          "ECE_iso": {
+            "mean": 0.044479213778447664,
+            "sd": 0.011790358922212002
+          },
+          "_auc_folds": [
+            0.7640666666666668,
+            0.777152380952381,
+            0.765095238095238,
+            0.7764095238095238,
+            0.7738761904761905,
+            0.7435142857142858,
+            0.793352380952381,
+            0.7777142857142857,
+            0.757752380952381,
+            0.755095238095238
+          ],
+          "cost_k5": {
+            "thr_0.5": 1045.2,
+            "F1_threshold_from_train": 581.2,
+            "bayes_1/(1+k)_on_raw": 556.4,
+            "bayes_1/(1+k)_on_platt": 558.6,
+            "bayes_1/(1+k)_on_isotonic": 566.4,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 567.2,
+            "ROS_isotonic_then_bayes": 561.0
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 566.4,
+            "sd": 23.622964344985252
+          },
+          "cost_k10": {
+            "thr_0.5": 2032.2,
+            "F1_threshold_from_train": 877.2,
+            "bayes_1/(1+k)_on_raw": 632.6,
+            "bayes_1/(1+k)_on_platt": 643.0,
+            "bayes_1/(1+k)_on_isotonic": 657.8,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 636.0,
+            "ROS_isotonic_then_bayes": 648.6
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 657.8,
+            "sd": 29.820947149426505
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7692657142857143,
+            "sd": 0.010131118676319063
+          },
+          "PR_AUC": {
+            "mean": 0.5880594251758522,
+            "sd": 0.01856704826693371
+          },
+          "Brier_raw": {
+            "mean": 0.1708888727814255,
+            "sd": 0.0032989831322659847
+          },
+          "Brier_iso": {
+            "mean": 0.17165332744423456,
+            "sd": 0.0025211819340184853
+          },
+          "ECE_raw": {
+            "mean": 0.04107266913349981,
+            "sd": 0.012792445961597586
+          },
+          "ECE_iso": {
+            "mean": 0.04331939390107889,
+            "sd": 0.010727921625398283
+          },
+          "_auc_folds": [
+            0.7494857142857142,
+            0.7656190476190476,
+            0.7593333333333334,
+            0.7750380952380953,
+            0.7798571428571428,
+            0.7629714285714286,
+            0.7794285714285715,
+            0.7778380952380952,
+            0.7666285714285715,
+            0.7764571428571428
+          ],
+          "cost_k5": {
+            "thr_0.5": 1035.4,
+            "F1_threshold_from_train": 637.2,
+            "bayes_1/(1+k)_on_raw": 543.6,
+            "bayes_1/(1+k)_on_platt": 541.6,
+            "bayes_1/(1+k)_on_isotonic": 549.8,
+            "refuse_all": 700.0
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 549.8,
+            "sd": 16.09554803871762
+          },
+          "cost_k10": {
+            "thr_0.5": 2003.4,
+            "F1_threshold_from_train": 1026.2,
+            "bayes_1/(1+k)_on_raw": 636.2,
+            "bayes_1/(1+k)_on_platt": 628.0,
+            "bayes_1/(1+k)_on_isotonic": 636.6,
+            "refuse_all": 700.0
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 636.6,
+            "sd": 25.561255403007454
+          }
+        },
+        "delta_AUC": 0.0008628571428571652,
+        "p_auc_tuned_vs_default": 0.921875,
+        "delta_cost_k5_bayes_iso": -16.600000000000023,
+        "p_cost_k5_tuned_vs_default": 0.048828125,
+        "chosen_params_by_fold": [
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 1,
+            "max_features": 0.5,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 5,
+            "max_features": 0.5,
+            "max_depth": 16
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 1,
+            "max_features": "sqrt",
+            "max_depth": 10
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 1,
+            "max_features": 0.3,
+            "max_depth": 16
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 1,
+            "max_features": 0.5,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 1,
+            "max_features": 0.3,
+            "max_depth": 16
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 5,
+            "max_features": 0.5,
+            "max_depth": 16
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 1,
+            "max_features": 0.5,
+            "max_depth": null
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 1,
+            "max_features": "sqrt",
+            "max_depth": 10
+          },
+          {
+            "n_estimators": 300,
+            "min_samples_leaf": 1,
+            "max_features": "sqrt",
+            "max_depth": 10
+          }
+        ]
+      },
+      "GB": {
+        "default": {
+          "AUC": {
+            "mean": 0.7675904761904763,
+            "sd": 0.018376889646136135
+          },
+          "PR_AUC": {
+            "mean": 0.5637150427600294,
+            "sd": 0.028570455579287453
+          },
+          "Brier_raw": {
+            "mean": 0.17485863100010648,
+            "sd": 0.007772152127584173
+          },
+          "Brier_iso": {
+            "mean": 0.1762826554740402,
+            "sd": 0.0051809294918560254
+          },
+          "ECE_raw": {
+            "mean": 0.05630678395500214,
+            "sd": 0.013167622233535889
+          },
+          "ECE_iso": {
+            "mean": 0.04448119168861205,
+            "sd": 0.015789356003401183
+          },
+          "_auc_folds": [
+            0.7698857142857143,
+            0.7664190476190477,
+            0.7729333333333334,
+            0.7677714285714287,
+            0.7993714285714286,
+            0.748647619047619,
+            0.7938095238095239,
+            0.7652571428571427,
+            0.7449333333333332,
+            0.7468761904761904
+          ],
+          "cost_k5": {
+            "thr_0.5": 937.8,
+            "F1_threshold_from_train": 595.6,
+            "bayes_1/(1+k)_on_raw": 560.8,
+            "bayes_1/(1+k)_on_platt": 571.0,
+            "bayes_1/(1+k)_on_isotonic": 590.0,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 570.4,
+            "ROS_isotonic_then_bayes": 602.6
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 590.0,
+            "sd": 35.09985754956849
+          },
+          "cost_k10": {
+            "thr_0.5": 1781.8,
+            "F1_threshold_from_train": 898.6,
+            "bayes_1/(1+k)_on_raw": 669.4,
+            "bayes_1/(1+k)_on_platt": 671.0,
+            "bayes_1/(1+k)_on_isotonic": 658.2,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 671.8,
+            "ROS_isotonic_then_bayes": 669.6
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 658.2,
+            "sd": 24.466757493019426
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7626942857142858,
+            "sd": 0.016284845083398086
+          },
+          "PR_AUC": {
+            "mean": 0.5712136425507073,
+            "sd": 0.025310157708818067
+          },
+          "Brier_raw": {
+            "mean": 0.17369774522186004,
+            "sd": 0.005546494024710514
+          },
+          "Brier_iso": {
+            "mean": 0.17504630611348665,
+            "sd": 0.005854560265613621
+          },
+          "ECE_raw": {
+            "mean": 0.045746853539252924,
+            "sd": 0.013398048495653422
+          },
+          "ECE_iso": {
+            "mean": 0.03888010240206794,
+            "sd": 0.014411969664238047
+          },
+          "_auc_folds": [
+            0.7582095238095239,
+            0.7640380952380952,
+            0.7569428571428571,
+            0.7697714285714286,
+            0.7817523809523811,
+            0.7262285714285714,
+            0.7631238095238095,
+            0.7861047619047619,
+            0.7565238095238095,
+            0.7642476190476191
+          ],
+          "cost_k5": {
+            "thr_0.5": 1063.0,
+            "F1_threshold_from_train": 617.4,
+            "bayes_1/(1+k)_on_raw": 553.4,
+            "bayes_1/(1+k)_on_platt": 554.2,
+            "bayes_1/(1+k)_on_isotonic": 571.4,
+            "refuse_all": 700.0
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 571.4,
+            "sd": 47.56329116731376
+          },
+          "cost_k10": {
+            "thr_0.5": 2063.0,
+            "F1_threshold_from_train": 970.4,
+            "bayes_1/(1+k)_on_raw": 672.8,
+            "bayes_1/(1+k)_on_platt": 662.8,
+            "bayes_1/(1+k)_on_isotonic": 658.8,
+            "refuse_all": 700.0
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 658.8,
+            "sd": 35.754719968138474
+          }
+        },
+        "delta_AUC": -0.004896190476190498,
+        "p_auc_tuned_vs_default": 0.375,
+        "delta_cost_k5_bayes_iso": -18.600000000000023,
+        "p_cost_k5_tuned_vs_default": 0.16796875,
+        "chosen_params_by_fold": [
+          {
+            "subsample": 1.0,
+            "n_estimators": 400,
+            "min_samples_leaf": 1,
+            "max_depth": 2,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 1,
+            "max_depth": 2,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 1.0,
+            "n_estimators": 200,
+            "min_samples_leaf": 1,
+            "max_depth": 2,
+            "learning_rate": 0.02
+          },
+          {
+            "subsample": 1.0,
+            "n_estimators": 100,
+            "min_samples_leaf": 1,
+            "max_depth": 3,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 20,
+            "max_depth": 3,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.85,
+            "n_estimators": 400,
+            "min_samples_leaf": 50,
+            "max_depth": 2,
+            "learning_rate": 0.02
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 20,
+            "max_depth": 2,
+            "learning_rate": 0.02
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 1,
+            "max_depth": 2,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 1,
+            "max_depth": 2,
+            "learning_rate": 0.05
+          },
+          {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "min_samples_leaf": 50,
+            "max_depth": 4,
+            "learning_rate": 0.05
+          }
+        ]
+      },
+      "LGBM": {
+        "default": {
+          "AUC": {
+            "mean": 0.7603447619047617,
+            "sd": 0.009439057607409701
+          },
+          "PR_AUC": {
+            "mean": 0.5844040950032922,
+            "sd": 0.0169187114459435
+          },
+          "Brier_raw": {
+            "mean": 0.18595455970707844,
+            "sd": 0.006322964720485503
+          },
+          "Brier_iso": {
+            "mean": 0.17530558712303243,
+            "sd": 0.0034662705031031334
+          },
+          "ECE_raw": {
+            "mean": 0.11585009691665857,
+            "sd": 0.015221861111692605
+          },
+          "ECE_iso": {
+            "mean": 0.04802875210340618,
+            "sd": 0.010629440342322037
+          },
+          "_auc_folds": [
+            0.7573142857142858,
+            0.7637333333333334,
+            0.7715428571428571,
+            0.7575428571428571,
+            0.763104761904762,
+            0.7538857142857143,
+            0.7737142857142857,
+            0.7679809523809524,
+            0.744,
+            0.7506285714285714
+          ],
+          "cost_k5": {
+            "thr_0.5": 922.2,
+            "F1_threshold_from_train": 645.4,
+            "bayes_1/(1+k)_on_raw": 650.2,
+            "bayes_1/(1+k)_on_platt": 570.2,
+            "bayes_1/(1+k)_on_isotonic": 580.0,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 632.2,
+            "ROS_isotonic_then_bayes": 578.6
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 580.0,
+            "sd": 38.122609214655455
+          },
+          "cost_k10": {
+            "thr_0.5": 1742.2,
+            "F1_threshold_from_train": 1033.4,
+            "bayes_1/(1+k)_on_raw": 852.8,
+            "bayes_1/(1+k)_on_platt": 653.8,
+            "bayes_1/(1+k)_on_isotonic": 645.2,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 858.8,
+            "ROS_isotonic_then_bayes": 667.6
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 645.2,
+            "sd": 32.26556471947557
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7693057142857143,
+            "sd": 0.012935691433965904
+          },
+          "PR_AUC": {
+            "mean": 0.5906327173759782,
+            "sd": 0.026230832266444824
+          },
+          "Brier_raw": {
+            "mean": 0.17155173562344794,
+            "sd": 0.004351286289761849
+          },
+          "Brier_iso": {
+            "mean": 0.17302134864206126,
+            "sd": 0.00467441060954622
+          },
+          "ECE_raw": {
+            "mean": 0.04264418543318634,
+            "sd": 0.007124356040359666
+          },
+          "ECE_iso": {
+            "mean": 0.03755809973971411,
+            "sd": 0.011737646901219704
+          },
+          "_auc_folds": [
+            0.765447619047619,
+            0.7700190476190476,
+            0.7666,
+            0.7699428571428572,
+            0.7924190476190476,
+            0.7441904761904763,
+            0.7770095238095239,
+            0.7787428571428572,
+            0.7565904761904763,
+            0.7720952380952381
+          ],
+          "cost_k5": {
+            "thr_0.5": 1038.0,
+            "F1_threshold_from_train": 617.8,
+            "bayes_1/(1+k)_on_raw": 547.8,
+            "bayes_1/(1+k)_on_platt": 548.0,
+            "bayes_1/(1+k)_on_isotonic": 557.8,
+            "refuse_all": 700.0
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 557.8,
+            "sd": 23.691536228976137
+          },
+          "cost_k10": {
+            "thr_0.5": 2007.0,
+            "F1_threshold_from_train": 975.8,
+            "bayes_1/(1+k)_on_raw": 649.6,
+            "bayes_1/(1+k)_on_platt": 639.6,
+            "bayes_1/(1+k)_on_isotonic": 636.8,
+            "refuse_all": 700.0
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 636.8,
+            "sd": 27.490604455583245
+          }
+        },
+        "delta_AUC": 0.008960952380952514,
+        "p_auc_tuned_vs_default": 0.037109375,
+        "delta_cost_k5_bayes_iso": -22.200000000000045,
+        "p_cost_k5_tuned_vs_default": 0.025390625,
+        "chosen_params_by_fold": [
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 1.0,
+            "num_leaves": 7,
+            "n_estimators": 200,
+            "min_child_samples": 10,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.85,
+            "reg_lambda": 0.0,
+            "num_leaves": 63,
+            "n_estimators": 100,
+            "min_child_samples": 50,
+            "learning_rate": 0.05,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.85,
+            "reg_lambda": 10.0,
+            "num_leaves": 7,
+            "n_estimators": 100,
+            "min_child_samples": 10,
+            "learning_rate": 0.03,
+            "colsample_bytree": 1.0
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 1.0,
+            "num_leaves": 7,
+            "n_estimators": 200,
+            "min_child_samples": 10,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 1.0,
+            "num_leaves": 7,
+            "n_estimators": 200,
+            "min_child_samples": 10,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 7,
+            "n_estimators": 200,
+            "min_child_samples": 10,
+            "learning_rate": 0.03,
+            "colsample_bytree": 1.0
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.85,
+            "reg_lambda": 10.0,
+            "num_leaves": 7,
+            "n_estimators": 100,
+            "min_child_samples": 10,
+            "learning_rate": 0.03,
+            "colsample_bytree": 1.0
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 7,
+            "n_estimators": 200,
+            "min_child_samples": 10,
+            "learning_rate": 0.03,
+            "colsample_bytree": 1.0
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 7,
+            "n_estimators": 200,
+            "min_child_samples": 10,
+            "learning_rate": 0.03,
+            "colsample_bytree": 1.0
+          },
+          {
+            "subsample_freq": 1,
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "num_leaves": 15,
+            "n_estimators": 400,
+            "min_child_samples": 10,
+            "learning_rate": 0.01,
+            "colsample_bytree": 0.8
+          }
+        ]
+      },
+      "XGB": {
+        "default": {
+          "AUC": {
+            "mean": 0.7557009523809525,
+            "sd": 0.009445233740527657
+          },
+          "PR_AUC": {
+            "mean": 0.578276821224767,
+            "sd": 0.017113234060169482
+          },
+          "Brier_raw": {
+            "mean": 0.19880714863538743,
+            "sd": 0.008180507557467595
+          },
+          "Brier_iso": {
+            "mean": 0.1777822830090205,
+            "sd": 0.004106436107877679
+          },
+          "ECE_raw": {
+            "mean": 0.14859394949562846,
+            "sd": 0.01551267663725053
+          },
+          "ECE_iso": {
+            "mean": 0.04493917760998102,
+            "sd": 0.011051492230739006
+          },
+          "_auc_folds": [
+            0.750057142857143,
+            0.7517523809523808,
+            0.7623428571428572,
+            0.7482285714285714,
+            0.766495238095238,
+            0.7521714285714287,
+            0.7746095238095239,
+            0.7559619047619048,
+            0.7522095238095238,
+            0.7431809523809525
+          ],
+          "cost_k5": {
+            "thr_0.5": 917.6,
+            "F1_threshold_from_train": 634.8,
+            "bayes_1/(1+k)_on_raw": 691.4,
+            "bayes_1/(1+k)_on_platt": 589.6,
+            "bayes_1/(1+k)_on_isotonic": 602.6,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 664.0,
+            "ROS_isotonic_then_bayes": 596.4
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 602.6,
+            "sd": 37.783594323462665
+          },
+          "cost_k10": {
+            "thr_0.5": 1727.6,
+            "F1_threshold_from_train": 982.8,
+            "bayes_1/(1+k)_on_raw": 998.8,
+            "bayes_1/(1+k)_on_platt": 671.0,
+            "bayes_1/(1+k)_on_isotonic": 662.4,
+            "refuse_all": 700.0,
+            "ROS_then_bayes_1/(1+k)": 941.0,
+            "ROS_isotonic_then_bayes": 666.8
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 662.4,
+            "sd": 22.26706586468505
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7727961904761905,
+            "sd": 0.012672973884206927
+          },
+          "PR_AUC": {
+            "mean": 0.5970454995706945,
+            "sd": 0.02340097740476579
+          },
+          "Brier_raw": {
+            "mean": 0.1699477344751358,
+            "sd": 0.004932839266736729
+          },
+          "Brier_iso": {
+            "mean": 0.17228356975308048,
+            "sd": 0.005001641842386485
+          },
+          "ECE_raw": {
+            "mean": 0.04462392115592957,
+            "sd": 0.007119977910723739
+          },
+          "ECE_iso": {
+            "mean": 0.042181266950612833,
+            "sd": 0.011407650604282357
+          },
+          "_auc_folds": [
+            0.7642857142857142,
+            0.7841333333333333,
+            0.7797523809523809,
+            0.770152380952381,
+            0.7834095238095239,
+            0.7507809523809524,
+            0.7854095238095239,
+            0.7795619047619047,
+            0.7535619047619048,
+            0.7769142857142857
+          ],
+          "cost_k5": {
+            "thr_0.5": 1009.4,
+            "F1_threshold_from_train": 613.0,
+            "bayes_1/(1+k)_on_raw": 550.8,
+            "bayes_1/(1+k)_on_platt": 550.6,
+            "bayes_1/(1+k)_on_isotonic": 559.4,
+            "refuse_all": 700.0
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 559.4,
+            "sd": 21.644604151817813
+          },
+          "cost_k10": {
+            "thr_0.5": 1944.4,
+            "F1_threshold_from_train": 969.0,
+            "bayes_1/(1+k)_on_raw": 628.4,
+            "bayes_1/(1+k)_on_platt": 635.2,
+            "bayes_1/(1+k)_on_isotonic": 625.6,
+            "refuse_all": 700.0
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 625.6,
+            "sd": 37.556475991350524
+          }
+        },
+        "delta_AUC": 0.017095238095238052,
+        "p_auc_tuned_vs_default": 0.005859375,
+        "delta_cost_k5_bayes_iso": -43.200000000000045,
+        "p_cost_k5_tuned_vs_default": 0.01953125,
+        "chosen_params_by_fold": [
+          {
+            "subsample": 0.85,
+            "reg_lambda": 10.0,
+            "n_estimators": 800,
+            "min_child_weight": 1,
+            "max_depth": 2,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.6
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 5.0,
+            "n_estimators": 100,
+            "min_child_weight": 1,
+            "max_depth": 6,
+            "learning_rate": 0.05,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.85,
+            "reg_lambda": 10.0,
+            "n_estimators": 800,
+            "min_child_weight": 1,
+            "max_depth": 2,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.6
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.85,
+            "reg_lambda": 5.0,
+            "n_estimators": 400,
+            "min_child_weight": 1,
+            "max_depth": 3,
+            "learning_rate": 0.01,
+            "colsample_bytree": 0.6
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 5.0,
+            "n_estimators": 100,
+            "min_child_weight": 1,
+            "max_depth": 6,
+            "learning_rate": 0.05,
+            "colsample_bytree": 0.8
+          },
+          {
+            "subsample": 0.85,
+            "reg_lambda": 10.0,
+            "n_estimators": 800,
+            "min_child_weight": 1,
+            "max_depth": 2,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.6
+          },
+          {
+            "subsample": 0.7,
+            "reg_lambda": 10.0,
+            "n_estimators": 200,
+            "min_child_weight": 1,
+            "max_depth": 4,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          }
+        ]
+      },
+      "EBM": {
+        "default": {
+          "AUC": {
+            "mean": 0.7652247619047619,
+            "sd": 0.022770500778843784
+          },
+          "PR_AUC": {
+            "mean": 0.5779627348794892,
+            "sd": 0.03077631632135114
+          },
+          "Brier_raw": {
+            "mean": 0.17438938384876074,
+            "sd": 0.009487489416025358
+          },
+          "Brier_iso": {
+            "mean": 0.17483158792013256,
+            "sd": 0.0063937466246736544
+          },
+          "ECE_raw": {
+            "mean": 0.05812143336280525,
+            "sd": 0.027917698445972607
+          },
+          "ECE_iso": {
+            "mean": 0.05138055840421253,
+            "sd": 0.01571660369138076
+          },
+          "_auc_folds": [
+            0.7416190476190476,
+            0.7629904761904762,
+            0.783104761904762,
+            0.7635238095238095,
+            0.7826095238095239,
+            0.7188190476190476,
+            0.7918285714285713,
+            0.765295238095238,
+            0.7547047619047619,
+            0.787752380952381
+          ],
+          "cost_k5": {
+            "thr_0.5": 956.0,
+            "F1_threshold_from_train": 608.4,
+            "bayes_1/(1+k)_on_raw": 573.4,
+            "bayes_1/(1+k)_on_platt": 575.0,
+            "bayes_1/(1+k)_on_isotonic": 576.4,
+            "refuse_all": 700.0
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 576.4,
+            "sd": 45.85775107147463
+          },
+          "cost_k10": {
+            "thr_0.5": 1824.0,
+            "F1_threshold_from_train": 940.4,
+            "bayes_1/(1+k)_on_raw": 697.0,
+            "bayes_1/(1+k)_on_platt": 664.0,
+            "bayes_1/(1+k)_on_isotonic": 666.4,
+            "refuse_all": 700.0
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 666.4,
+            "sd": 63.21603172191898
+          }
+        },
+        "tuned": {
+          "AUC": {
+            "mean": 0.7605085714285715,
+            "sd": 0.020758704767715155
+          },
+          "PR_AUC": {
+            "mean": 0.5598000271858016,
+            "sd": 0.033726207811455876
+          },
+          "Brier_raw": {
+            "mean": 0.17533746355402957,
+            "sd": 0.00627860281284435
+          },
+          "Brier_iso": {
+            "mean": 0.1768066102293363,
+            "sd": 0.00761350976268042
+          },
+          "ECE_raw": {
+            "mean": 0.0561168881852865,
+            "sd": 0.01887740694665657
+          },
+          "ECE_iso": {
+            "mean": 0.047554332385678424,
+            "sd": 0.02243585843161012
+          },
+          "_auc_folds": [
+            0.7416571428571429,
+            0.7613142857142858,
+            0.7627809523809523,
+            0.7501714285714286,
+            0.7857714285714287,
+            0.7270857142857142,
+            0.7828380952380952,
+            0.7735809523809525,
+            0.7377523809523807,
+            0.7821333333333335
+          ],
+          "cost_k5": {
+            "thr_0.5": 1040.4,
+            "F1_threshold_from_train": 612.2,
+            "bayes_1/(1+k)_on_raw": 567.0,
+            "bayes_1/(1+k)_on_platt": 570.0,
+            "bayes_1/(1+k)_on_isotonic": 572.8,
+            "refuse_all": 700.0
+          },
+          "cost_k5_folds_bayes_iso": {
+            "mean": 572.8,
+            "sd": 43.06274491947767
+          },
+          "cost_k10": {
+            "thr_0.5": 2008.4,
+            "F1_threshold_from_train": 947.2,
+            "bayes_1/(1+k)_on_raw": 678.8,
+            "bayes_1/(1+k)_on_platt": 662.8,
+            "bayes_1/(1+k)_on_isotonic": 660.8,
+            "refuse_all": 700.0
+          },
+          "cost_k10_folds_bayes_iso": {
+            "mean": 660.8,
+            "sd": 73.26178327674592
+          }
+        },
+        "delta_AUC": -0.004716190476190318,
+        "p_auc_tuned_vs_default": 0.232421875,
+        "delta_cost_k5_bayes_iso": -3.6000000000000227,
+        "p_cost_k5_tuned_vs_default": 0.572265625,
+        "chosen_params_by_fold": [
+          {
+            "min_samples_leaf": 4,
+            "max_leaves": 3,
+            "max_bins": 512,
+            "learning_rate": 0.005,
+            "interactions": 0
+          },
+          {
+            "min_samples_leaf": 20,
+            "max_leaves": 3,
+            "max_bins": 256,
+            "learning_rate": 0.01,
+            "interactions": 0
+          },
+          {
+            "min_samples_leaf": 4,
+            "max_leaves": 3,
+            "max_bins": 512,
+            "learning_rate": 0.005,
+            "interactions": 0
+          },
+          {
+            "min_samples_leaf": 4,
+            "max_leaves": 2,
+            "max_bins": 256,
+            "learning_rate": 0.04,
+            "interactions": 5
+          },
+          {
+            "min_samples_leaf": 10,
+            "max_leaves": 3,
+            "max_bins": 256,
+            "learning_rate": 0.02,
+            "interactions": 5
+          },
+          {
+            "min_samples_leaf": 20,
+            "max_leaves": 2,
+            "max_bins": 256,
+            "learning_rate": 0.005,
+            "interactions": 20
+          },
+          {
+            "min_samples_leaf": 4,
+            "max_leaves": 3,
+            "max_bins": 512,
+            "learning_rate": 0.005,
+            "interactions": 0
+          },
+          {
+            "min_samples_leaf": 20,
+            "max_leaves": 2,
+            "max_bins": 256,
+            "learning_rate": 0.005,
+            "interactions": 20
+          },
+          {
+            "min_samples_leaf": 4,
+            "max_leaves": 3,
+            "max_bins": 512,
+            "learning_rate": 0.005,
+            "interactions": 0
+          },
+          {
+            "min_samples_leaf": 20,
+            "max_leaves": 3,
+            "max_bins": 128,
+            "learning_rate": 0.04,
+            "interactions": 5
+          }
+        ]
+      }
+    },
+    "summary": {
+      "ranking_tuned_auc": [
+        "XGB",
+        "LGBM",
+        "RF",
+        "LR",
+        "GB",
+        "EBM"
+      ],
+      "t52_tuned_EBM_vs_GB_auc": {
+        "t": -0.9208046204479092,
+        "p": 0.3994013170250828
+      },
+      "t52_tuned_best_vs_others_auc": {
+        "LGBM": {
+          "t": -0.13299158980907838,
+          "p": 0.8993866588353661
+        },
+        "RF": {
+          "t": 1.4092163502754482,
+          "p": 0.21782405823401618
+        },
+        "LR": {
+          "t": 0.5576529193743069,
+          "p": 0.6011249355172349
+        },
+        "GB": {
+          "t": 0.40073009221729045,
+          "p": 0.7051688848092124
+        },
+        "EBM": {
+          "t": 2.1176016419056496,
+          "p": 0.08777195321927699
+        }
+      },
+      "tuned_EBM_beats_GB_folds": 5
+    }
+  }
+}
