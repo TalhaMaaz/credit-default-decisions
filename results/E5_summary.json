@@ -790,5 +790,19 @@
    "lo": 0.7743,
    "hi": 0.7783
   }
+ },
+ "threshold_transfer": {
+  "Taiwan": {
+   "ks_mean": 0.013,
+   "ks_max": 0.02,
+   "refusal_rate_oof": 0.399,
+   "refusal_rate_test": 0.398
+  },
+  "German": {
+   "ks_mean": 0.056,
+   "ks_max": 0.094,
+   "refusal_rate_oof": 0.737,
+   "refusal_rate_test": 0.767
+  }
  }
 }

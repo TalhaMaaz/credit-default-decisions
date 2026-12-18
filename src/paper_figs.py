@@ -43,7 +43,7 @@ def save(fig, name):
 def fig_leakage():
     tw, ge = J("A1_protocols.json")["results"], J("E1_german.json")["leakage"]["results"]
     models = sorted(tw["no_oversampling"], key=lambda m: tw["no_oversampling"][m]["roc_auc"]["mean"])
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.75), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.66), sharey=True)
     for ax, (ttl, R) in zip(axes, [("Taiwan (30,000 clients)", tw), ("German (1,000 applicants)", ge)]):
         ys = np.arange(len(models))
         clean = [R["no_oversampling"][m]["roc_auc"]["mean"] for m in models]
@@ -71,7 +71,7 @@ def reliability(p, y, bins=10, min_n=30):
 
 
 def fig_calibration():
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.72), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.64), sharey=True)
     for ax, dname, cache, min_n in [(axes[0], "taiwan", "A_cv_preds.joblib", 50),
                                     (axes[1], "german", "E_cv_german.joblib", 20)]:
         d = load(dname)
@@ -99,7 +99,7 @@ def fig_calibration():
 def fig_cost():
     tw, ge = J("A3_cost.json")["GB"], J("E1_german.json")["cost"]["GB"]
     KS = ["1", "2", "3", "5", "10"]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.52), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.46), sharey=True)
     rules = [("thr_0.5", "Fixed threshold 0.5", GREY, "o"), ("F1_threshold_from_train", "F1-optimal threshold", ORANGE, "s"),
              ("paper_threshold", "Published threshold 0.27", BLUE, "D")]
     for ax, (ttl, R) in zip(axes, [("Taiwan", tw), ("German", ge)]):
@@ -130,7 +130,7 @@ def fig_fairness():
                 ("fair_cost_thresholds_eps0.05", r"CFT, $\varepsilon$ = 0.05", BLUE, "^"),
                 ("fair_cost_thresholds_eps0.02", r"CFT, $\varepsilon$ = 0.02", AQUA, "v"),
                 ("fairlearn_ThresholdOptimizer_EO", "Fairlearn (randomized)", ORANGE, "D")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.66))
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.60))
     for ax, (ttl, R, floor) in zip(axes, [("Taiwan, age below 25", tw, nf["taiwan"]["AGE<25"]["mean"]),
                                           ("German, age below 25", ge, nf["german"]["AGE<25"]["mean"])]):
         base = R["unaware_single_threshold"]["cost_per_1000"]["mean"]

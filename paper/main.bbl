@@ -158,6 +158,15 @@ A.~Chouldechova, ``Fair prediction with disparate impact: A study of bias in rec
 \bibitem{hofmann1994}
 H.~Hofmann, ``Statlog ({German} credit data),'' UCI Machine Learning Repository, 1994.
 
+\bibitem{corbettdavies2017}
+S.~Corbett-Davies, E.~Pierson, A.~Feller, S.~Goel, and A.~Huq, ``Algorithmic decision making and the cost of fairness,'' in \emph{Proc. 23rd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2017, pp. 797--806.
+
+\bibitem{menon2018}
+A.~K. Menon and R.~C. Williamson, ``The cost of fairness in binary classification,'' in \emph{Proc. Conf. Fairness, Accountability and Transparency (FAT*), PMLR 81}, 2018, pp. 107--118.
+
+\bibitem{diciccio2020}
+C.~DiCiccio, S.~Vasudevan, K.~Basu, K.~Kenthapadi, and D.~Agarwal, ``Evaluating fairness using permutation tests,'' in \emph{Proc. 26th ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2020, pp. 1467--1477.
+
 \bibitem{lou2013}
 Y.~Lou, R.~Caruana, J.~Gehrke, and G.~Hooker, ``Accurate intelligible models with pairwise interactions,'' in \emph{Proc. 19th ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2013, pp. 623--631.
 
@@ -205,6 +214,9 @@ S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scan
 
 \bibitem{dietterich1998}
 T.~G. Dietterich, ``Approximate statistical tests for comparing supervised classification learning algorithms,'' \emph{Neural Computation}, vol.~10, no.~7, pp. 1895--1923, 1998.
+
+\bibitem{kamiran2012}
+F.~Kamiran, A.~Karim, and X.~Zhang, ``Decision theory for discrimination-aware classification,'' in \emph{Proc. IEEE 12th Int. Conf. Data Mining (ICDM)}, 2012, pp. 924--929.
 
 \bibitem{zhangjw2026}
 J.-W. Zhang, J.-Q. Wang, W.-H. Hou, X.-K. Wang, and Y.-N. Wang, ``Credit risk evaluation framework based on heterogeneous information: Integrating three-way decision and graph sample and aggregate,'' \emph{Journal of Forecasting}, vol.~45, no.~7, pp. 3278--3297, 2026.

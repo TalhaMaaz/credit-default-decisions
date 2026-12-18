@@ -145,3 +145,35 @@
   - the verdict table was compacted;
   - figures were made about 8% shorter;
   - repeated text was trimmed.
+
+## D26 (18 Dec 2026): minor review issues fixed for the course submission
+An external review listed six major and eight minor issues. For Monday's course submission only the minor ones were fixed; the major ones are deferred to the journal version (see the publication plan outside this repo).
+- "removes the age disparity" became "reduces the age gap from 0.155 to 0.034" (abstract, RQ5, contribution (ii), verdict table).
+- "solved exactly" became exact over a grid of 42 candidate thresholds per group (Sec. III-D, Alg. 1).
+- Metrics: Wilcoxon on ten overlapping folds is anti-conservative and its minimum p is 0.002, so rankings rest on the 5x2cv test; Holm covers each best-versus-others family.
+- Threshold transfer was checked and stated (`summary_stats.py`, `E5_summary.json`): KS 0.013 and refusal rate 39.9% vs 39.8% (Taiwan); KS 0.056 and 73.7% vs 76.7% (German).
+- Disparate treatment is now stated in the CFT description.
+- Introduction in the present tense.
+- Fig. 1 has fewer words per box.
+- Kamiran et al. (2012), on reject-option classification, added to Future Work.
+- All cited references were checked against Crossref, DataCite and arXiv.
+The paper is still 9 pages.
+
+## D27 (19 Dec 2026): review items 1–6 applied (text only), still 9 pages
+1. RQ2 corrected: the leading models differ by at most 0.005 AUC (0.002 after tuning), not "tied / within 0.002". Their costs at k = 5 differ by at most 11 per 1,000 clients (EBM 548.5, GB 554.5, LGBM 559.3), far less than the decision components change. The abstract, the RQ2 answer and the verdict ("Rejected (small gaps)") were updated.
+2. Chang et al. softened to "consistent with this protocol effect" and "matching the row published for LR". One sentence added: the case study was chosen because its protocol is common, not to single it out.
+3. Fairlearn claim qualified to "in most settings". The age-band exception at ε = 0.02 is stated (CFT 42.9 at EOD 0.026 vs Fairlearn 31.6 at 0.031).
+4. The RQ4 headline now leads with "1/(1+k) on calibrated PDs equals direct cost tuning" and adds the k = 10 caveat (only 9% cheaper than refusing everyone).
+5. Corbett-Davies et al. 2017, Menon & Williamson 2018 and DiCiccio et al. 2020 are cited (checked on Crossref and PMLR). Contributions (ii) and (iii) are reworded, and Related Work states that the paper is an integrated, priced audit, not a new optimality result.
+6. The noise floor is described as a reference value, not a formal test.
+
+To stay at 9 pages:
+- the four result figures were made about 5% shorter;
+- captions were shortened;
+- the computational-cost paragraph was folded into the hardware row of Table IV;
+- repeated sentences were removed (German AUC list, recall at 0.5, the RQ1 sentence that repeated RQ3, the tuned-GB cost).
+
+## D28 (19 Dec 2026): research questions rewritten
+- Each RQ now asks for a measurable outcome: AUC inflation; the AUC and cost gaps between the leading classifiers; ranking and PDs under ROS; 1/(1+k) against direct cost tuning and against fixed/F1 thresholds; the extra cost of deterministic group thresholds and which gaps exceed noise.
+- The RQ5 answer and all verdict-table hypotheses now match the new wording. RQ5's verdict is "Partly (large groups)".
+- Still 9 pages.
