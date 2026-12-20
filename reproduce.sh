@@ -17,6 +17,7 @@ cd src
 "$PY" study_ext.py $FLAG               # German data, nested tuning, EOD noise floor
 "$PY" study_abl.py                     # preprocessing ablation
 "$PY" study_rev.py                     # review checks: permutation test, F-test, raw cost-tuned threshold -> R1
+"$PY" study_b7.py                      # B7 cost-optimal randomized baseline + cost-EOD frontier -> R7
 "$PY" summary_stats.py                 # trivial baselines + 95% CIs -> results/E5_summary.json
 "$PY" paper_figs.py                    # paper figures   -> paper/figures/fig_*.pdf
 "$PY" make_tables.py                   # ablation table  -> paper/tables/ablation.tex

@@ -123,23 +123,22 @@ def fig_cost():
 
 # ---------------------------------------------------------------------------------------------- RQ5 fairness
 def fig_fairness():
-    tw, ge = J("A5_fairness.json")["results"]["AGE<25"], J("E1_german.json")["fairness"]["results"]["AGE<25"]
-    nf = {ds: {a: {"mean": v["B5"]["null_p95"]} for a, v in r.items()}      # 95th percentile of the
-          for ds, r in J("R1_review_checks.json")["R1_permutation"].items()}   # within-class permutation null (D29)
-    settings = [("aware_single_threshold", "Aware, one threshold", GREY, "o"),
-                ("unaware_single_threshold", "Unaware, one threshold", DARK, "s"),
-                ("fair_cost_thresholds_eps0.05", r"CFT, $\varepsilon$ = 0.05", BLUE, "^"),
-                ("fair_cost_thresholds_eps0.02", r"CFT, $\varepsilon$ = 0.02", AQUA, "v"),
-                ("fairlearn_ThresholdOptimizer_EO", "Fairlearn (randomized)", ORANGE, "D")]
+    """Cost-EOD frontier for age below 25 (D30): CFT and B7 curves over eps = 0.01..0.10, other rules as points."""
+    R1, R7 = J("R1_review_checks.json")["R1_permutation"], J("R7_b7_frontier.json")["frontier"]
     fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.60))
-    for ax, (ttl, R, floor) in zip(axes, [("Taiwan, age below 25", tw, nf["taiwan"]["AGE<25"]["mean"]),
-                                          ("German, age below 25", ge, nf["german"]["AGE<25"]["mean"])]):
-        base = R["unaware_single_threshold"]["cost_per_1000"]["mean"]
-        ax.axvspan(0, floor, color="#e6e6e6", lw=0, zorder=0, label="Below noise floor")
-        for key, lab, col, mk in settings:
-            x = R[key]["EOD"]["mean"]
-            yv = R[key]["cost_per_1000"]["mean"] - base
-            ax.scatter(x, yv, s=22, color=col, marker=mk, label=lab, zorder=3, edgecolor="white", linewidth=0.5)
+    for ax, (ttl, ds) in zip(axes, [("Taiwan, age below 25", "taiwan"), ("German, age below 25", "german")]):
+        r1, fr = R1[ds]["AGE<25"], R7[ds]["AGE<25"]
+        ax.axvspan(0, r1["B5"]["null_p95"], color="#e6e6e6", lw=0, zorder=0, label="Below noise floor")
+        for name, lab, col, mk in (("B7", r"B7, $\varepsilon$ = 0.01 to 0.10", ORANGE, "^"),
+                                   ("CFT", r"CFT, $\varepsilon$ = 0.01 to 0.10", BLUE, "o")):
+            e = sorted(fr[name], key=float)          # one marker per budget; no line (test EOD is not monotone)
+            ax.scatter([fr[name][x]["EOD"] for x in e], [fr[name][x]["extra_cost_vs_B5"] for x in e], s=9,
+                       color=col, marker=mk, label=lab, zorder=2, linewidth=0)
+        for key, lab, col, mk in (("Aware", "Aware, one threshold", GREY, "o"),
+                                  ("B5", "Unaware, one threshold", DARK, "s"),
+                                  ("Fairlearn", "B6: Fairlearn", AQUA, "D")):
+            ax.scatter(r1[key]["EOD"], r1[key]["extra_cost_vs_B5"], s=22, color=col, marker=mk, label=lab, zorder=3,
+                       edgecolor="white", linewidth=0.5)
         ax.set(xlabel="Equalized-odds difference", title=ttl)
         ax.set_xlim(0, None)
     axes[0].set_ylabel("Extra cost per 1,000")
