@@ -43,7 +43,7 @@ def save(fig, name):
 def fig_leakage():
     tw, ge = J("A1_protocols.json")["results"], J("E1_german.json")["leakage"]["results"]
     models = sorted(tw["no_oversampling"], key=lambda m: tw["no_oversampling"][m]["roc_auc"]["mean"])
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.66), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.50), sharey=True)
     for ax, (ttl, R) in zip(axes, [("Taiwan (30,000 clients)", tw), ("German (1,000 applicants)", ge)]):
         ys = np.arange(len(models))
         clean = [R["no_oversampling"][m]["roc_auc"]["mean"] for m in models]
@@ -71,7 +71,7 @@ def reliability(p, y, bins=10, min_n=30):
 
 
 def fig_calibration():
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.64), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.48), sharey=True)
     for ax, dname, cache, min_n in [(axes[0], "taiwan", "A_cv_preds.joblib", 50),
                                     (axes[1], "german", "E_cv_german.joblib", 20)]:
         d = load(dname)
@@ -99,7 +99,7 @@ def fig_calibration():
 def fig_cost():
     tw, ge = J("A3_cost.json")["GB"], J("E1_german.json")["cost"]["GB"]
     KS = ["1", "2", "3", "5", "10"]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.46), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.34), sharey=True)
     rules = [("thr_0.5", "Fixed threshold 0.5", GREY, "o"), ("F1_threshold_from_train", "F1-optimal threshold", ORANGE, "s"),
              ("paper_threshold", "Published threshold 0.27", BLUE, "D")]
     for ax, (ttl, R) in zip(axes, [("Taiwan", tw), ("German", ge)]):
@@ -125,7 +125,7 @@ def fig_cost():
 def fig_fairness():
     """Cost-EOD frontier for age below 25 (D30): CFT and B7 curves over eps = 0.01..0.10, other rules as points."""
     R1, R7 = J("R1_review_checks.json")["R1_permutation"], J("R7_b7_frontier.json")["frontier"]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.60))
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.48))
     for ax, (ttl, ds) in zip(axes, [("Taiwan, age below 25", "taiwan"), ("German, age below 25", "german")]):
         r1, fr = R1[ds]["AGE<25"], R7[ds]["AGE<25"]
         ax.axvspan(0, r1["B5"]["null_p95"], color="#e6e6e6", lw=0, zorder=0, label="Below noise floor")

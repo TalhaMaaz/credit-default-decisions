@@ -216,3 +216,11 @@ To stay at 9 pages:
 - **Paper changes.** B7 defined with the fairness baselines; settings row "B6, B7"; contribution (ii), RQ5 text and answer, failure analysis (1), abstract ("as cheaply as the randomized cost-optimal rule" for age < 25: CFT 0.7 vs B7 0.8) updated. Fig. 5 now shows the CFT and B7 frontiers as points (test EOD is not monotone in ε, so no lines). Table VI unchanged (no room for B7 columns at 9 pages).
 - **To stay at 9 pages:** removed the Fig. 1 walk-through sentence, a redundant sentence in the intro, the PAY_0 value coding, "The introduction reviewed four strands", and shortened two clauses.
 - **Not done (journal version):** confidence intervals next to every p-value, Fig. 1 / Table I simplification, a third data set.
+
+## D31 (21 Dec 2026): final 6-page version (instructor's limit, references included)
+
+- The user confirmed the instructor's rule: final paper 6 pages in total, references included, all sections kept. The 9-page draft is commit 06858f2 (local copy: `paper/archive/main_9pages.tex`, git-ignored).
+- **References 64 → 39.** No longer cited (BibTeX drops them; `refs.bib` unchanged): aljawazneh2026, bahadori2026, brier1950, buecker2022, bussmann2021, choi2026, chouldechova2017, dietterich1998, duricova2026, engan2026, fuster2022, grinsztajn2022, gunnarsson2021, hurlin2026, kamiran2012, kapoor2023, kaufman2012, khalili2026, pleiss2017, rudin2019, singh2026, verbraken2014, yeh2009, zhangjw2026, zhou2025.
+- **Floats:** notation table removed (symbols defined in text); verdict table replaced by one sentence per RQ in the Conclusion; settings, data and related-work tables condensed (Table I merges Corbett-Davies/Menon and the three audit studies); Algorithm 1 compacted to 4 steps; four result figures 8–10% shorter; float and display spacing tightened.
+- **Text:** every section shortened (~30%); all five RQ answers, all key numbers and the review fixes (F-test, permutation test, B7, frontier, disparate treatment, threats to validity, AI statement) kept. Number check: every number in the 6-page text appears in the verified 9-page text (except 399 = 345 + 54 merged rows).
+- Build: 6 pages, exit 0, no overfull hbox, no undefined references.
