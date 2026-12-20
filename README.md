@@ -25,7 +25,7 @@ second benchmark: Statlog German Credit. Paper: [`paper/main.pdf`](paper/main.pd
 1. **Leakage audit** of a widely cited published study, with an exact-copy leakage share.
 2. **Cost-optimal fair thresholding (CFT):** building on the known result that fair cost-optimal decisions are group
    thresholds (Corbett-Davies et al. 2017; Menon & Williamson 2018), a deterministic, auditable rule that minimizes the
-   lender's cost under an equalized-odds budget (`src/decide.py`), priced against Fairlearn's randomized post-processing.
+   lender's cost under an equalized-odds budget (`src/decide.py`), priced against Fairlearn's randomized post-processing and the cost-optimal randomized rule (B7).
 3. **Within-class permutation test** for fairness gaps (following DiCiccio et al. 2020), which shows which gaps exceed
    sampling noise.
 4. **Ablation** over two data sets and tuned models: calibration and the cost-based rule matter more than the classifier.
@@ -46,10 +46,11 @@ second benchmark: Statlog German Credit. Paper: [`paper/main.pdf`](paper/main.pd
 │   ├── study_ext.py        German data, nested hyperparameter tuning, EOD noise floor
 │   ├── study_abl.py        preprocessing ablation (no scaling, undocumented codes kept)
 │   ├── study_rev.py        review checks: permutation test, 5x2cv F-test, raw cost-tuned threshold, group calibration
+│   ├── study_b7.py         B7 (cost-weighted randomized equalized odds, LP) and the cost-EOD frontier
 │   ├── summary_stats.py    trivial baselines (refuse/accept all) and 95% CIs
 │   ├── paper_figs.py       paper figures (IEEE style)
 │   └── make_tables.py      ablation table for the paper
-├── results/                every number of the paper as JSON (A1–A5 Taiwan, E1 German, E2 tuning, E3 old noise floor (superseded by R1), E4 ablation, E5 baselines and CIs, R1 review checks)
+├── results/                every number of the paper as JSON (A1–A5 Taiwan, E1 German, E2 tuning, E3 old noise floor (superseded by R1), E4 ablation, E5 baselines and CIs, R1 review checks, R7 B7 and frontier)
 ├── figures/                PNG previews of all figures
 ├── paper/                  LaTeX source (main.tex, refs.bib, figures/, tables/) and main.pdf
 └── DECISIONS.md            log of every design decision, with the reason
@@ -73,7 +74,7 @@ Without `--fresh` the study scripts reuse cached cross-validation predictions in
 | Models | LR, DT, KNN, RF, NB, LightGBM, AdaBoost, GB, LDA, MLP (library defaults) + XGBoost, EBM |
 | Tuning | nested random search, 20 candidates per model, inner log-loss (LR, RF, GB, LGBM, XGB, EBM) |
 | Costs | missed defaulter = k, refused good client = 1; k ∈ {1, 2, 3, 5, 10}, main k = 5 |
-| Fairness | EOD; CFT with ε ∈ {0.05, 0.02}; Fairlearn ThresholdOptimizer; within-class permutation test (1,000 draws) |
+| Fairness | EOD; CFT with ε ∈ {0.05, 0.02} and a frontier over ε = 0.01–0.10; Fairlearn ThresholdOptimizer; B7 cost-optimal randomized LP (SciPy linprog); within-class permutation test (1,000 draws) |
 | Tests | Friedman; Wilcoxon–Holm; combined 5x2cv F-test (main); 5x2cv t-test |
 | Software | Python 3.12.16, scikit-learn 1.9.1, LightGBM 4.7.0, XGBoost 3.4.1, InterpretML 0.7.8, Fairlearn 0.15.0, SHAP 0.54.1 |
 | Hardware | AMD Ryzen 7 5800H (16 threads), 14 GB RAM, 8 parallel jobs: about 1 hour for `--fresh` |

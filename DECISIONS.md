@@ -205,3 +205,14 @@ To stay at 9 pages:
 **To stay at 9 pages:**
 - Removed citations: Guo 2017, Niculescu-Mizil 2005, Baesens 2003, Brown 2012, Dastile 2020 (redundant or old).
 - Settings table rows merged; several sentences tightened.
+
+## D30 (21 Dec 2026): B7 and the cost–EOD frontier (review major 3; new script `src/study_b7.py`, `results/R7_b7_frontier.json`)
+
+- **B7, cost-weighted randomized equalized odds.** Hardt et al.'s post-processing LP with the lender's cost as the objective, over the same candidate thresholds as CFT plus "refuse all" and "accept all", solved with SciPy `linprog` (HiGHS). Test decisions are sampled (random_state SEED + f), as for Fairlearn.
+- **Bound check passed.** On the OOF training predictions the LP cost is never above CFT's (max difference 0.0 in every setting), as the theory says.
+- **B7's fairness does not transfer to the test folds.** It sits exactly on the training budget, so its test EOD is at or above ε (Taiwan age < 25: 0.032 for ε = 0.02). For small groups it does not reduce the gap at all (Taiwan marital ≥ 0.096; German age ≥ 0.111, sex ≥ 0.056).
+- **Price of determinism (CFT − B7 test cost at the same ε).** Taiwan sex and age < 25: at most 7.5 per 1,000, p ≥ 0.34 (F-test). Age bands at ε = 0.02: 42.9 vs 2.5 (EOD 0.026 vs 0.027; p = 0.43) — the one setting where randomization is much cheaper. Marital ε = 0.02: +154 (p = 0.032), but B7 does not reduce that gap.
+- **Frontier, ε = 0.01–0.10.** CFT reaches a gap at least as small as Fairlearn's at lower cost in five of six settings; for the age bands it costs 9.9 at EOD 0.032 against Fairlearn's 31.6 at 0.031. This replaces the "in most settings" wording and the age-band exception.
+- **Paper changes.** B7 defined with the fairness baselines; settings row "B6, B7"; contribution (ii), RQ5 text and answer, failure analysis (1), abstract ("as cheaply as the randomized cost-optimal rule" for age < 25: CFT 0.7 vs B7 0.8) updated. Fig. 5 now shows the CFT and B7 frontiers as points (test EOD is not monotone in ε, so no lines). Table VI unchanged (no room for B7 columns at 9 pages).
+- **To stay at 9 pages:** removed the Fig. 1 walk-through sentence, a redundant sentence in the intro, the PAY_0 value coding, "The introduction reviewed four strands", and shortened two clauses.
+- **Not done (journal version):** confidence intervals next to every p-value, Fig. 1 / Table I simplification, a third data set.
