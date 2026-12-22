@@ -36,7 +36,7 @@ second benchmark: Statlog German Credit. Paper: [`paper/main.pdf`](paper/main.pd
 ├── reproduce.sh            one command: data → experiments → figures/tables → paper
 ├── requirements.txt        direct dependencies (pinned); requirements-lock.txt = full environment
 ├── data/                   README with sources; raw files are downloaded, not committed
-├── notebooks/            walkthrough notebooks, one per research question (outputs saved; html/ = browser copies)
+├── notebooks/            the project as ordinary notebooks (00 setup → 06 figures), outputs saved
 ├── src/
 │   ├── download_data.py    fetch UCI 350 (Taiwan) and UCI 144 (German)
 │   ├── common.py           paths, loading/cleaning, ECE, plotting defaults
@@ -57,26 +57,23 @@ second benchmark: Statlog German Credit. Paper: [`paper/main.pdf`](paper/main.pd
 └── DECISIONS.md            log of every design decision, with the reason
 ```
 
-## Walkthrough notebooks (start here)
+## Notebooks (start here)
 
-The notebooks in [`notebooks/`](notebooks/) are a read-only tour of the project: each one imports the real code from
-`src/`, shows the key functions, loads the saved results from `results/` and redraws the paper's tables and figures in
-seconds. Nothing is retrained. They are committed with their outputs, so they can be read on GitHub without running
-anything; `notebooks/html/` has the same notebooks as web pages.
+[`notebooks/`](notebooks/) holds the whole project as ordinary Jupyter notebooks: the code of each script in `src/`
+split into cells, run top to bottom, with the outputs (logs, tables, figures) saved under each cell. They can be read on
+GitHub without running anything. Run order 00 → 06; each notebook starts with `%run ./00_setup_data_models_decisions.ipynb`.
+With the cached predictions in `results/*.joblib` the whole set runs in about 25 minutes; the numbers match the
+committed `results/` (identical, or within 4e-6 relative floating-point noise).
 
-| Notebook | Paper | Content |
+| Notebook | Script(s) | Content |
 |---|---|---|
-| [`00_overview`](notebooks/00_overview.ipynb) | III-B, IV | idea, pipeline, the two data sets, where the code lives |
-| [`01_RQ1_leakage`](notebooks/01_RQ1_leakage.ipynb) | V-A | leakage share and AUC inflation; live recomputation of λ |
-| [`02_RQ2_models`](notebooks/02_RQ2_models.ipynb) | V-B | 12-model benchmark, German data, tuning |
-| [`03_RQ3_calibration`](notebooks/03_RQ3_calibration.ipynb) | V-C | over-sampling vs calibration, reliability curves |
-| [`04_RQ4_cost_decisions`](notebooks/04_RQ4_cost_decisions.ipynb) | V-D | threshold rules and costs; live recomputation of the k = 5 cost |
-| [`05_RQ5_fairness`](notebooks/05_RQ5_fairness.ipynb) | V-E | CFT, Fairlearn, B7, permutation test, frontier |
-| [`06_ablation`](notebooks/06_ablation.ipynb) | VI | component and pre-processing ablation |
-| [`07_full_source_code`](notebooks/07_full_source_code.ipynb) | – | every line of `src/` and `reproduce.sh`, displayed (not run) |
-
-To run them, open them in VS Code with the `.venv` kernel, or install JupyterLab (`uv pip install --python .venv/bin/python jupyterlab`) and run `.venv/bin/jupyter lab notebooks/`. The two live checks and the
-reliability curves need the cached predictions `results/*.joblib`, which `bash reproduce.sh` creates.
+| [`00_setup_data_models_decisions`](notebooks/00_setup_data_models_decisions.ipynb) | `common`, `datasets`, `download_data`, `engine`, `decide` | data, models, metrics, calibrators, decision rules, CFT |
+| [`01_taiwan_study_RQ1_to_RQ5`](notebooks/01_taiwan_study_RQ1_to_RQ5.ipynb) | `study_a` | leakage, benchmark, calibration, costs, explanations, fairness (Taiwan) |
+| [`02_german_and_tuning`](notebooks/02_german_and_tuning.ipynb) | `study_ext` | German data, nested tuning, EOD noise floor |
+| [`03_permutation_test_and_B7`](notebooks/03_permutation_test_and_B7.ipynb) | `study_rev`, `study_b7` | permutation test, 5x2cv F-test, B7 and the cost-EOD frontier |
+| [`04_preprocessing_ablation`](notebooks/04_preprocessing_ablation.ipynb) | `study_abl` | pre-processing ablation |
+| [`05_baselines_and_confidence_intervals`](notebooks/05_baselines_and_confidence_intervals.ipynb) | `summary_stats` | trivial baselines, 95% CIs |
+| [`06_paper_figures_and_tables`](notebooks/06_paper_figures_and_tables.ipynb) | `paper_figs`, `make_tables` | the paper's figures and ablation table |
 
 ## Reproduce
 
