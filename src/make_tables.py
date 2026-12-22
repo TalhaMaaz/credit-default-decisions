@@ -64,7 +64,7 @@ def component_rows():
 
 def preprocessing_rows():
     E = J("E4_preproc_ablation.json")
-    lab = {"no_scaling": "No standardization", "raw_codes": "Undocumented codes kept"}
+    lab = {"no_scaling": "No standardisation", "raw_codes": "Undocumented codes kept"}
     rows = []
     for v in ("no_scaling", "raw_codes"):
         for m in ("LR", "KNN", "MLP", "GB"):
@@ -88,14 +88,14 @@ def ablation_table():
     pre = preprocessing_rows()
     L = [r"\begin{table}[t]",
          r"\caption{Ablation study. Top: extra cost per 1{,}000 clients versus the full pipeline (same model). "
-         r"Bottom: change in AUC and cost ($k=5$) without a preprocessing step (* 5x2cv $F$-test $p<0.05$).}",
+         r"Bottom: change in AUC and cost ($k=5$) without a pre-processing step (* 5x2cv $F$-test $p<0.05$).}",
          r"\label{tab:ablation}", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{2.6pt}",
          r"\begin{tabular}{llrrrr}", r"\toprule",
          r" & & \multicolumn{2}{c}{Taiwan} & \multicolumn{2}{c}{German} \\",
          r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}"]
     if comp:
         L += [r"Variant & Model & $k=5$ & $k=10$ & $k=5$ & $k=10$ \\", r"\midrule"] + comp + [r"\midrule"]
-    L += [r"Preprocessing removed & Model & $\Delta$AUC & $\Delta C_{5}$ & $\Delta$AUC & $\Delta C_{5}$ \\",
+    L += [r"Pre-processing removed & Model & $\Delta$AUC & $\Delta C_{5}$ & $\Delta$AUC & $\Delta C_{5}$ \\",
           r"\midrule"] + pre + [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ablation.tex").write_text("\n".join(L) + "\n")

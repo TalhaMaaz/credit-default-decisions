@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Ablation study. Top: extra cost per 1{,}000 clients versus the full pipeline (same model). Bottom: change in AUC and cost ($k=5$) without a preprocessing step (* 5x2cv $F$-test $p<0.05$).}
+\caption{Ablation study. Top: extra cost per 1{,}000 clients versus the full pipeline (same model). Bottom: change in AUC and cost ($k=5$) without a pre-processing step (* 5x2cv $F$-test $p<0.05$).}
 \label{tab:ablation}
 \centering
 \footnotesize
@@ -17,11 +17,11 @@ $-$ cost rule: threshold 0.5 & GB & $+$186.2 & $+$733.6 & $+$347.8 & $+$1123.6 \
 $+$ ROS, no calibration & GB & $+$173.6 & $+$66.3 & $-$19.6 & $+$13.6 \\
 $+$ ROS, then isotonic & GB & $+$2.1 & $+$5.0 & $+$12.6 & $+$11.4 \\
 \midrule
-Preprocessing removed & Model & $\Delta$AUC & $\Delta C_{5}$ & $\Delta$AUC & $\Delta C_{5}$ \\
+Pre-processing removed & Model & $\Delta$AUC & $\Delta C_{5}$ & $\Delta$AUC & $\Delta C_{5}$ \\
 \midrule
-No standardization & LR & $-$0.001 & $+$8.4 & $+$0.010 & $-$18.8 \\
-No standardization & KNN & $-$0.096* & $+$95.9 & $-$0.135* & $+$73.8 \\
-No standardization & MLP & $-$0.203* & $+$242.0 & $-$0.177* & $+$91.6 \\
+No standardisation & LR & $-$0.001 & $+$8.4 & $+$0.010 & $-$18.8 \\
+No standardisation & KNN & $-$0.096* & $+$95.9 & $-$0.135* & $+$73.8 \\
+No standardisation & MLP & $-$0.203* & $+$242.0 & $-$0.177* & $+$91.6 \\
 Undocumented codes kept & GB & 0.000 & $+$0.6 & -- & -- \\
 \bottomrule
 \end{tabular}

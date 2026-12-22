@@ -25,13 +25,7 @@
 \newcommand{\no}{--}
 \newcommand{\ans}[1]{\par\smallskip\noindent\textit{Answer:} #1\par\smallskip}
 
-\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
-\setlength{\floatsep}{5pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{5pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{3pt}
-\setlength{\belowcaptionskip}{0pt}
-\AtBeginDocument{\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}}
+% template default float, caption and equation spacing (no tightening)
 \begin{document}
 
 \title{From Scores to Cost-Optimal and Fair Decisions in Credit Default Prediction}
@@ -46,7 +40,7 @@ Lehtrar Road, Nilore, Islamabad 44000, Pakistan \\
 \maketitle
 
 \begin{abstract}
-Credit default models are usually compared by ranking or accuracy scores, yet a lender acts on probabilities of default, thresholds and group outcomes. We propose a leakage-free pipeline that turns scores into calibrated, cost-optimal and fair decisions, with a widely cited study of the Taiwan credit card data as a case study and the German Credit data as a second benchmark, evaluating twelve classifiers by repeated cross-validation with and without tuning. Over-sampling before the split copies 77 to 94 percent of the test defaulters into training and raises the random forest AUC from about 0.77 to 0.96--0.98. Without leakage the leading models differ by at most 0.005 in AUC, and a glass-box explainable boosting machine matches gradient boosting. Over-sampling leaves ranking unchanged but inflates the predicted probabilities, which calibration repairs; the threshold from the lender's cost ratio then matches direct cost minimization and costs up to 34 percent less than the published F1 threshold. The proposed cost-optimal fair thresholding reduces the Taiwan age gap from 0.155 to 0.034 at negligible cost, and a permutation test shows which gaps exceed sampling noise. An ablation confirms that the decision components matter more than the classifier.
+Credit default models are mostly compared by ranking or accuracy scores, but lenders act on probabilities, thresholds and group outcomes. We present a leakage-free pipeline that turns scores into calibrated, cost-optimal and fair decisions, and test it on a widely cited study of the Taiwan credit card data and on the German Credit data with twelve models. Over-sampling before the split copies 77--94\% of test defaulters into training and inflates the random forest AUC from about 0.77 to 0.96--0.98. Without leakage, the top models differ by at most 0.005 in AUC, and a glass-box explainable boosting machine matches gradient boosting. Over-sampling inflates the predicted probabilities without improving ranking; after calibration, the threshold set by the lender's cost ratio needs no tuning and costs up to 34\% less than the published F1 rule. Our cost-optimal fair thresholding reduces the Taiwan age gap from 0.155 to 0.034 at negligible cost, and a permutation test shows which gaps exceed sampling noise. An ablation shows that the decision steps matter more than the model, so lenders should fix the protocol and decision rule before seeking a better classifier.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -58,39 +52,39 @@ credit scoring, data leakage, probability calibration, cost-sensitive decision, 
 \begin{figure*}[t]
 \centering
 \input{figures/arch.tex}
-\caption{System architecture: the proposed pipeline (middle), the common practice it replaces (top) and the evaluation on untouched test folds (bottom).}
+\caption{System architecture: the proposed pipeline (middle), the common practice which it replaces (top) and evaluation on untouched test folds (bottom).}
 \label{fig:arch}
 \end{figure*}
 
-Lending rests on one prediction: whether a borrower will repay. Basel banks estimate a \emph{probability of default} (PD) per exposure~\cite{basel2004}, IFRS~9 turns PDs into provisions~\cite{ifrs9}, and the EU AI Act classifies credit scoring as high-risk~\cite{euaiact2024}. A PD must be accurate in level, not only in ranking; each decision trades the loss from a defaulter against the profit lost on a refused good client; and decisions must be fair to groups of applicants. Yet models are mostly judged by ranking or accuracy scores that ignore misclassification costs~\cite{hand2009}, and resampling before the split gives optimistic estimates that are hard to detect in a published table~\cite{santos2018}.
+Basel banks calculate a \emph{probability of default} (PD) for each loan exposure~\cite{basel2004} and IFRS~9 requires that PDs inform provisions~\cite{ifrs9}, while credit scoring is recognised as high risk under the EU AI Act~\cite{euaiact2024}. PDs must be accurate in level, not only in ranking, and each credit decision involves a trade-off between losses on defaulters and profits foregone on rejected good borrowers. Decisions should also be fair across groups. However, credit models are mostly assessed using orderings and/or accuracy-type measures which ignore misclassification costs~\cite{hand2009}, and resampling prior to splitting produces optimistic estimates which are difficult to recognise from a published table~\cite{santos2018}. For example, under the protocol of a widely cited study of the Taiwan data~\cite{chang2025}, a random forest reaches an AUC of 0.98 only because test defaulters are copied into training; without the copies it scores 0.76 (Sec.~\ref{sec:rq1}).
 
-The literature addresses each part separately. First, most studies are model-centric: benchmarks rank tens of classifiers~\cite{lessmann2015}, and new hybrid or deep models are still compared by accuracy, F1 or AUC~\cite{zhang2025,mapfumo2026}. Second, resampling is valid only inside the training data~\cite{chawla2002,santos2018}, yet some studies over-sample before the split~\cite{hossain2025}, including our case study~\cite{chang2025}, which also recommends an F1-chosen threshold; 95.4\% accuracy on the German data after hybrid resampling~\cite{mapfumo2026} exceeds leakage-free results. Third, imbalance corrections distort PDs~\cite{vandengoorbergh2022}, calibration must precede probability-based decisions~\cite{platt1999,zadrozny2002,elkan2001}, and studies that combine calibration with cost-based thresholds~\cite{wang2026,xu2025} ignore leakage and fairness. Fourth, fairness in lending has been priced in profit~\cite{kozodoi2022}, and gaps in these data were audited~\cite{olabanjo2026,sonmezer2026,ellis2026} or reduced with F1-chosen thresholds~\cite{xin2026}; standard post-processing randomizes and optimizes accuracy, not the lender's cost~\cite{hardt2016,bird2020}, and no audit asked whether a gap for a few hundred clients exceeds sampling noise. No study has measured how leakage, calibration, the decision rule and fairness mitigation together change a lender's conclusions, or priced a deterministic cost-optimal fair rule while testing the remaining gap against noise.
+The literature treats each part separately. First, studies compare dozens of classifiers~\cite{lessmann2015}, and new ones are still judged by accuracy, F1 or AUC~\cite{mapfumo2026}. Second, resampling is only appropriate within a training set~\cite{chawla2002,santos2018} but some studies over-sample prior to splitting~\cite{hossain2025} -- as in our case-study~\cite{chang2025}, which also suggests an F1-selected threshold. Mapfumo and Shongwe~\cite{mapfumo2026} report 95.4\% accuracy on the German data after hybrid resampling, above leakage-free results. Third, imbalance corrections distort PDs~\cite{vandengoorbergh2022}, probability-based decisions require prior calibration~\cite{platt1999,zadrozny2002,elkan2001}, and studies which combine calibration with cost-sensitive thresholds~\cite{wang2026,xu2025} ignore leakage and fairness. Fourth, fairness in lending has been priced in profit~\cite{kozodoi2022} and disparities in these data audited~\cite{olabanjo2026,sonmezer2026,ellis2026} or reduced with F1-selected thresholds~\cite{xin2026}. However, standard post-processing is randomised and optimises accuracy rather than a lender's cost~\cite{hardt2016,bird2020}, and no audit has questioned whether a disparity for a few hundred clients exceeds sampling noise. Nor has any study measured how leakage, calibration, the decision rule and fairness handling together change a lender's conclusions, or priced a deterministic cost-optimal fair rule while testing the remaining gap against noise.
 
-We argue that a credit decision depends more on how a model is evaluated and used than on the classifier, and propose a leakage-free pipeline (Fig.~\ref{fig:arch}): fitting stays in training data, scores are calibrated into PDs, a client is refused when the PD exceeds the Bayes threshold of the cost ratio~\cite{elkan2001}, and \emph{cost-optimal fair thresholding} (CFT) and a permutation test handle fairness. We apply it to the case study~\cite{chang2025}, chosen because its protocol is common, and to the German Credit data~\cite{hofmann1994}, and answer five research questions:
+We show that credit evaluation hinges more on model assessment and application than on the model itself. We introduce a `leakage-free' method (Fig.~\ref{fig:arch}) in which all fitting uses training data only, we calibrate scores into PDs and deny credit when a PD exceeds the Bayes threshold of the cost ratio~\cite{elkan2001}, and \emph{cost-optimal fair thresholding} (CFT) and a permutation test handle fairness. We apply it to a case-study~\cite{chang2025} (as its protocol is common) and the German Credit data~\cite{hofmann1994}, and address five research questions:
 \begin{itemize}
-\item[\textbf{RQ1}] How much does over-sampling before the train/test split inflate the test AUC of credit default models?
-\item[\textbf{RQ2}] Under leakage-free evaluation, with and without tuning, how much do the leading classifiers, including a glass-box model, differ in AUC and in the lender's cost?
+\item[\textbf{RQ1}] How much does over-sampling prior to the train/test split inflate the test AUC of credit default models?
+\item[\textbf{RQ2}] Without leakage, tuned or not, how much do the top classifiers (glass-box included) differ in AUC and in the lender's cost?
 \item[\textbf{RQ3}] Does over-sampling the training data improve ranking, and how does it change the predicted PDs?
 \item[\textbf{RQ4}] Do calibrated PDs make the threshold $1/(1+k)$ as good as direct cost tuning, and how much does it save over fixed and F1-chosen thresholds?
-\item[\textbf{RQ5}] At what extra cost do deterministic group thresholds reduce equalized-odds gaps, and which gaps exceed sampling noise?
+\item[\textbf{RQ5}] At what extra cost do deterministic group thresholds reduce equalised-odds gaps, and which gaps exceed noise?
 \end{itemize}
-The contributions are:
+We test the hypotheses that pre-split over-sampling inflates the AUC (H1), top classifiers differ materially (H2), over-sampling improves ranking (H3), $1/(1+k)$ needs no tuning and beats F1 (H4) and gaps can be reduced at low cost (H5) (Sec.~\ref{sec:rq1}--\ref{sec:rq5}). Our contributions are:
 \begin{itemize}
-\item[(i)] A leakage audit quantifies, by the share of test clients copied into training, how over-sampling before the split contaminates the test set, and shows that a widely cited study's results are consistent with this effect.
-\item[(ii)] Building on the result that fair cost-optimal decisions are group thresholds~\cite{corbettdavies2017,menon2018}, CFT is a deterministic, auditable rule minimizing the lender's cost under an equalized-odds budget, priced against randomized rules~\cite{hardt2016,bird2020}.
-\item[(iii)] A within-class permutation test~\cite{diciccio2020} shows which group gaps exceed sampling noise, unlike earlier audits of these data.
-\item[(iv)] An ablation over two data sets shows that calibration and the cost rule matter more than the classifier.
+\item[(i)] A leakage audit which measures how pre-split over-sampling contaminates the test set (by the share of test clients copied into training), and shows that a widely cited study's results are consistent with this effect (Sec.~\ref{sec:rq1}).
+\item[(ii)] Since fair cost-optimal decisions are group thresholds~\cite{corbettdavies2017,menon2018}, CFT is a deterministic, auditable rule which minimises the lender's cost under an equalised-odds budget, priced against randomised rules~\cite{hardt2016,bird2020} (Sec.~\ref{sec:proposed}, \ref{sec:rq5}).
+\item[(iii)] A within-class permutation test~\cite{diciccio2020} shows which group gaps exceed sampling noise -- unlike earlier audits of these data (Sec.~\ref{sec:rq5}).
+\item[(iv)] An ablation over two data sets shows that calibration and the cost rule matter more than the classifier (Sec.~\ref{sec:ablation}).
 \end{itemize}
 
 % =====================================================================================================
 \section{Related Work}\label{sec:related}
-Glass-box models such as the explainable boosting machine (EBM)~\cite{lou2013,nori2019} are exact by design, whereas SHAP values~\cite{lundberg2017} explain black-box credit models. Table~\ref{tab:related} positions this work: group thresholds are known to be the cost-optimal fair decisions~\cite{corbettdavies2017,menon2018} and permutation tests exist for fairness metrics~\cite{diciccio2020}; the contribution is an integrated, priced audit on credit data, not a new optimality result.
+Glass-box models such as the explainable boosting machine (EBM)~\cite{lou2013} are exact by design; SHAP~\cite{lundberg2017} explains black boxes. Table~\ref{tab:related} positions our work: group thresholds are already known to be the cost-optimal fair decisions~\cite{corbettdavies2017,menon2018} and permutation tests exist for fairness metrics~\cite{diciccio2020} -- so our contribution is an integrated, priced audit on credit data, not a new optimality result.
 
 \begin{table*}[t]
 \caption{Related work: similarities and differences. Data: T = Taiwan, G = German, O = other. \yes: central; \half: metric only; \no: not a focus. Fairness: A = audit, M = mitigation.}
 \label{tab:related}
 \centering
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{L{2.6cm}cL{3.25cm}cccL{5.6cm}}
 \toprule
@@ -101,8 +95,7 @@ Lessmann~\cite{lessmann2015} & G, O & 41 classifiers (ML) & \half & \half & \no 
 Mapfumo~\cite{mapfumo2026} & T, G & ML, DL, SMOTE-ENN & \no & \no & \no & Same data; resampling, judged by F1 \\
 Chang~\cite{chang2025} & T & 10 ML, importance & \no & \no & \no & Case study; over-samples before split \\
 Wang~\cite{wang2026} & T, O & 5 learners, calibration & \yes & \yes & \no & Same decision logic; no leakage or fairness \\
-Xu~\cite{xu2025} & O & DNN, reject option & \no & \yes & \no & Profit-based decisions; no fairness \\
-Kozodoi~\cite{kozodoi2022} & O & ML, fairness methods & \no & \yes & A, M & Fairness priced in profit; randomized \\
+Kozodoi~\cite{kozodoi2022} & O & ML, fairness methods & \no & \yes & A, M & Fairness priced in profit; randomised \\
 Corbett-Davies, Menon~\cite{corbettdavies2017,menon2018} & O & cost-sensitive theory & \half & \yes & M & Fair optimum is group thresholds on the PD; no data audit \\
 DiCiccio~\cite{diciccio2020} & O & permutation tests & \no & \no & A & Tests fairness gaps; no mitigation \\
 Olabanjo, S\"onmezer, Ellis~\cite{olabanjo2026,sonmezer2026,ellis2026} & T, G & LR, RF, XGB, MLP, SHAP & \half & \no & A & Same data; gaps audited, not tested against noise \\
@@ -117,41 +110,59 @@ Xin~\cite{xin2026} & G & 5 ML, counterfactuals & \half & \no & A, M & Equal-oppo
 \section{Problem Formulation and Methodology}\label{sec:method}
 
 \subsection{Problem formulation}\label{sec:formulation}
-Let $\mathcal{D}=\{(\mathbf{x}_i,y_i,a_i)\}_{i=1}^{n}$ be $n$ clients with inputs $\mathbf{x}_i\in\mathbb{R}^{d}$, default label $y_i\in\{0,1\}$ and protected group $a_i\in\mathcal{A}$ (sex, age band or marital status), which may or may not be an input. A score model $f_\theta$ is learned on a training set $S\subset\mathcal{D}$ and a calibrator $g$ turns its score into a PD,
+Let $\mathcal{D}=\{(\mathbf{x}_i,y_i,a_i)\}_{i=1}^{n}$ be $n$ clients with inputs $\mathbf{x}_i\in\mathbb{R}^{d}$, default label $y_i\in\{0,1\}$ and protected group $a_i\in\mathcal{A}$ (sex, age band or marital status), which may or may not be used as an input. A score model $f_\theta$ is learnt on a training set $S\subset\mathcal{D}$ and a calibrator $g$ converts its score into a PD,
 \begin{equation}
 \hat p(\mathbf{x}) = g\bigl(f_\theta(\mathbf{x})\bigr), \qquad P\bigl(Y=1 \mid \hat p(\mathbf{X})=p\bigr) = p, \label{eq:calib}
 \end{equation}
-where the second equation defines calibration. A client is refused ($\delta=1$) when its PD exceeds its group's threshold,
+where the second part defines calibration. A client is refused ($\delta=1$) when their PD exceeds their group's threshold,
 \begin{equation}
-\delta(\mathbf{x},a) = \mathbb{1}\bigl[\hat p(\mathbf{x}) \geq t_a\bigr] \in \{0,1\}, \label{eq:rule}
+\delta(\mathbf{x},a) = \mathbb{1}\bigl[\hat p(\mathbf{x}) \geq t_a\bigr] \in \{0,1\}. \label{eq:rule}
 \end{equation}
-A missed defaulter costs $k$ and a refused good client 1, so the loss is $\ell(\delta,y)=k\,y\,(1-\delta)+(1-y)\,\delta$ and the risk $R(\delta)=\mathbb{E}[\ell]$. With $\mathrm{TPR}_a$ and $\mathrm{FPR}_a$ the shares of defaulters and of good clients of group $a$ that are refused, equalized odds~\cite{hardt2016} requires equal rates across groups; its violation is the equalized-odds difference
+A missed defaulter costs $k$ and a refused good client 1, so the loss is $\ell(\delta,y)=k\,y\,(1-\delta)+(1-y)\,\delta$ and the risk $R(\delta)=\mathbb{E}[\ell]$. With $\mathrm{TPR}_a$ and $\mathrm{FPR}_a$ the shares of defaulters and of good clients of group $a$ which are refused, equalised odds~\cite{hardt2016} requires equal rates across groups and its violation is the equalised-odds difference
 \begin{equation}
 \mathrm{EOD}(\delta) = \max\bigl(\Delta_{\mathrm{TPR}},\, \Delta_{\mathrm{FPR}}\bigr), \label{eq:eod}
 \end{equation}
-with $\Delta_{\mathrm{TPR}}=\max_a \mathrm{TPR}_a-\min_a \mathrm{TPR}_a$, and $\Delta_{\mathrm{FPR}}$ alike.
-The problem is to minimize the lender's risk under a fairness budget $\varepsilon$,
+with $\Delta_{\mathrm{TPR}}=\max_a \mathrm{TPR}_a-\min_a \mathrm{TPR}_a$ (likewise FPR).
+The problem is to minimise the lender's risk under a fairness budget $\varepsilon$,
 \begin{equation}
 \min_{\theta,\,g,\,\{t_a\}} \; R(\delta) \quad \text{subject to} \quad \mathrm{EOD}(\delta) \leq \varepsilon. \label{eq:problem}
 \end{equation}
 Without the constraint, for calibrated PDs refusing costs $1-p$ and accepting $kp$ in expectation, so the Bayes rule uses one threshold~\cite{elkan2001},
 \begin{equation}
-t_k^{*} = \frac{1}{1+k}. \label{eq:bayes}
+t_k^{*} = 1/(1+k). \label{eq:bayes}
 \end{equation}
-The risk is estimated on a test set $T$ by the cost per 1{,}000 clients,
+We estimate the risk on a test set $T$ as the cost per 1{,}000 clients,
 \begin{equation}
-\hat C = \frac{1000}{|T|} \sum_{i\in T} \ell\bigl(\delta(\mathbf{x}_i,a_i),\,y_i\bigr). \label{eq:cost}
+\hat C = \frac{1000}{|T|} \sum_{i\in T} \ell\bigl(\delta(\mathbf{x}_i,a_i),\,y_i\bigr), \label{eq:cost}
 \end{equation}
-which is unbiased only if no test client influences $\theta$, $g$ or $\{t_a\}$. Over-sampling before splitting violates this; we measure it by the \emph{leakage share}
+which is only unbiased if no test client influences $\theta$, $g$ or $\{t_a\}$. Over-sampling prior to splitting breaks this, and we measure it by the \emph{leakage share}
 \begin{equation}
 \lambda = \frac{\bigl|\{\, i\in T : \exists\, j\in S,\ (\mathbf{x}_j,y_j)=(\mathbf{x}_i,y_i) \,\}\bigr|}{|T|}, \label{eq:leak}
 \end{equation}
-and $\lambda_1$, the same share among test defaulters.
+together with $\lambda_1$, the same share among test defaulters. Table~\ref{tab:notation} summarises the notation.
+
+\begin{table}[!tb]
+\caption{Notation.}
+\label{tab:notation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lL{2.9cm}lL{2.75cm}}
+\toprule
+Symbol & Meaning & Symbol & Meaning \\
+\midrule
+$\mathcal{D},\,S,\,T$ & data, training and test set & $\mathbf{x}_i,\,y_i$ & inputs and default label \\
+$a_i,\,\mathcal{A}$ & protected group, all groups & $f_\theta,\,g$ & score model, calibrator \\
+$\hat p,\,\delta$ & calibrated PD, decision (1 = refuse) & $k,\,\hat C$ & cost ratio, cost per 1{,}000 \\
+$t_a,\,t^{*}_{k}$ & group and Bayes threshold & EOD, $\varepsilon$ & equalised-odds gap, budget \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 
 
 \subsection{Data sets}\label{sec:data}
-Table~\ref{tab:data} summarizes the data. The Taiwan data~\cite{uci350} describe 30{,}000 clients of a bank in 2005 by credit limit, demographics, six months of repayment status (PAY\_0 most recent) and bill and payment amounts; undocumented education and marital codes (399 rows) were merged into ``other''. Groups: sex, age below 25 (2{,}685 clients), three age bands ($<$30, 30--45, $>$45) and marital status (377 ``other''). The German data~\cite{hofmann1994} (one-hot encoded) prescribe the cost matrix of our main setting $k=5$; groups: sex (310 women) and age below 25 (149).
+Table~\ref{tab:data} summarises the data. The Taiwan data~\cite{uci350} describe 30{,}000 clients of a bank in 2005 by credit limit, demographics, six months of repayment status (PAY\_0 most recent) and bill and payment amounts; we merged undocumented education and marital codes (399 rows) into ``other''. Groups are sex, age below 25 (2{,}685 clients), three age bands ($<$30, 30--45, $>$45) and marital status (377 ``other''). The German data~\cite{hofmann1994} (one-hot encoded) prescribe the cost matrix of our main setting $k=5$, with groups sex (310 women) and age below 25 (149).
 
 \begin{table}[!tb]
 \caption{Overview of the two data sets.}
@@ -173,22 +184,22 @@ Cost ratio $k$ & assumed, 1 to 10 & 5 (documented) \\
 \end{table}
 
 \subsection{Base methods}\label{sec:base}
-\textit{Classifiers.} The ten classifiers of the case study (LR, DT, KNN, RF, Gaussian NB, LightGBM (LGBM)~\cite{ke2017}, AdaBoost (ADA), gradient boosting (GB)~\cite{friedman2001}, LDA and an MLP), plus XGBoost (XGB)~\cite{chen2016} and the glass-box EBM~\cite{lou2013,nori2019}.
+\textit{Classifiers.} The ten classifiers of the case study (LR, DT, KNN, RF, Gaussian NB, LightGBM (LGBM)~\cite{ke2017}, AdaBoost (ADA), gradient boosting (GB)~\cite{friedman2001}, LDA and an MLP), plus XGBoost (XGB)~\cite{chen2016} and the glass-box EBM~\cite{lou2013}.
 
-\textit{Baselines for the decision.} (B0) refuse or accept everyone; (B1) the case-study protocol: over-sampling before splitting and the published F1 threshold (0.27 for GB)~\cite{chang2025}; (B2) threshold 0.5 on raw scores; (B3) the F1-maximizing threshold; (B4) random over-sampling (ROS) of the training data, then~\eqref{eq:bayes} on raw scores.
+\textit{Decision baselines.} (B0) refuse or accept all; (B1) the case-study protocol, i.e. pre-split over-sampling and the published F1 threshold (0.27 for GB)~\cite{chang2025}; (B2) threshold 0.5 on raw scores; (B3) the F1-maximising threshold; (B4) random over-sampling (ROS) of training data, then~\eqref{eq:bayes} on raw scores.
 
-\textit{Baselines for fairness.} (B5) unawareness: protected inputs removed, one threshold. (B6) Fairlearn's ThresholdOptimizer~\cite{bird2020}, randomized equalized-odds post-processing~\cite{hardt2016} for balanced accuracy. (B7) The cost-optimal randomized rule: the linear program of~\cite{hardt2016} with the lender's cost over CFT's candidates, a lower bound for CFT's training cost.
+\textit{Fairness baselines.} (B5) unawareness -- protected inputs removed, one threshold. (B6) Fairlearn's ThresholdOptimizer~\cite{bird2020}, i.e. randomised equalised-odds post-processing~\cite{hardt2016} for balanced accuracy. (B7) The cost-optimal randomised rule: the linear program of~\cite{hardt2016} with the lender's cost over CFT's candidates, a lower bound for CFT's training cost.
 
 
 
 \subsection{Proposed method}\label{sec:proposed}
-The pipeline (Fig.~\ref{fig:arch}) has four components. (1)~\emph{Leakage-free protocol:} every fitted step, including resampling, sees training data only; inner cross-validation gives out-of-fold (OOF) predictions of all training clients. (2)~\emph{Calibration:} Platt~\cite{platt1999} or isotonic~\cite{zadrozny2002} $g$ fitted on OOF predictions. (3)~\emph{Cost-optimal decision:} refuse when $\hat p\geq 1/(1+k)$. (4)~\emph{CFT:} one deterministic threshold per group for the unaware model, solving~\eqref{eq:problem} on OOF predictions with $\varepsilon=0.05$ or $0.02$, exactly over 42 candidates per group (Algorithm~\ref{alg:cft}). CFT uses the protected attribute at decision time, which some laws forbid as disparate treatment; there, the audit tools still apply and CFT prices an equalized-odds mandate.
+The pipeline (Fig.~\ref{fig:arch}) has four components. (1)~\emph{Leakage-free protocol:} every fitted step (resampling included) only sees training data, and inner cross-validation gives out-of-fold (OOF) predictions for all training clients. (2)~\emph{Calibration:} Platt~\cite{platt1999} or isotonic~\cite{zadrozny2002} $g$ fitted on OOF predictions. (3)~\emph{Cost-optimal decision:} refuse when $\hat p\geq 1/(1+k)$. (4)~\emph{CFT:} one deterministic threshold per group for the unaware model, solving~\eqref{eq:problem} exactly on OOF predictions with $\varepsilon=0.05$ or $0.02$ over 42 candidates per group (Algorithm~\ref{alg:cft}). CFT uses the protected attribute at decision time, which some laws forbid as disparate treatment -- there, the audit tools still apply and CFT prices an equalised-odds mandate.
 
-Two audit tools complete it: the \emph{proxy AUC} of a LightGBM model predicting the protected attribute from the other inputs, and a \emph{permutation test}~\cite{diciccio2020} that keeps the decisions and shuffles group labels within each class (keeping group default rates) in every test fold; one draw is the mean test EOD over the ten folds,
+Two audit tools complete it: the \emph{proxy AUC} of LightGBM predicting the protected attribute from other inputs, and a \emph{permutation test}~\cite{diciccio2020} which keeps decisions and shuffles group labels within each class (keeping group default rates) in every test fold. One draw is the mean test EOD over ten folds,
 \begin{equation}
 \mathrm{EOD}_0^{(b)} = \frac{1}{10}\sum_{f=1}^{10} \mathrm{EOD}\bigl(\delta_f;\, \pi_b(a_f)\bigr), \quad b=1,\dots,B, \label{eq:floor}
 \end{equation}
-with permutations $\pi_b$, $B=1{,}000$. The noise floor is the 95th percentile, and a gap is real if $p=(1+\#\{b:\mathrm{EOD}_0^{(b)}\ge\mathrm{EOD}\})/(1+B)<0.05$.
+with permutations $\pi_b$, $B=1{,}000$. The noise floor is the 95th percentile, and a difference is real if $p=(1+\#\{b:\mathrm{EOD}_0^{(b)}\ge\mathrm{EOD}\})/(1+B)<0.05$.
 
 \begin{algorithm}[!tb]
 \caption{Cost-optimal fair thresholding (CFT)}
@@ -203,15 +214,15 @@ with permutations $\pi_b$, $B=1{,}000$. The noise floor is the 95th percentile, 
 \end{algorithm}
 
 \subsection{Evaluation metrics}\label{sec:metrics}
-We report AUC, PR-AUC, Brier score, ECE (ten bins)~\cite{naeini2015}, the cost~\eqref{eq:cost}, the EOD~\eqref{eq:eod} with~\eqref{eq:floor}, the proxy AUC and~\eqref{eq:leak}. Models are compared with the Friedman test, Holm-corrected Wilcoxon tests~\cite{demsar2006,holm1979} and the combined 5x2cv $F$-test~\cite{alpaydin1999}; since Wilcoxon on ten overlapping folds is anti-conservative ($p\geq0.002$), significance claims rest on the $F$-test. 95\% intervals are $t$ intervals over folds.
+We report AUC, PR-AUC, Brier score, ECE (10 bins)~\cite{naeini2015}, cost~\eqref{eq:cost} and EOD~\eqref{eq:eod} with~\eqref{eq:floor}, along with proxy-AUC and~\eqref{eq:leak}. We compare models using the Friedman test, Holm-corrected Wilcoxon tests~\cite{demsar2006} and the combined 5x2cv $F$-test~\cite{alpaydin1999}. As Wilcoxon on 10 overlapping folds is anti-conservative ($p\geq0.002$), only the $F$-test supports significance claims. 95\% confidence intervals are $t$-intervals over folds.
 
 % =====================================================================================================
 \section{Experimental Setup}\label{sec:exp}
-\textit{Leakage experiment (RQ1).} The ten case-study models are trained over five random 75/25 splits with (i) ROS of the whole data set before the split, as in~\cite{chang2025}; (ii) ROS of the training part only; (iii) no resampling.
+\textit{Leakage (RQ1).} We trained the ten case-study models on five random 75/25 splits with either (i) ROS of the entire data set before the split (as in~\cite{chang2025}), (ii) ROS of the training data only, or (iii) no resampling.
 
-\textit{Main protocol (RQ2--RQ5).} 5x2 repeated stratified cross-validation gives ten test folds. Inner OOF predictions fit calibrators and all thresholds; the refitted model predicts the test half (test vs.\ OOF PDs: KS 0.013 Taiwan, 0.056 German). Costs use $k\in\{1,2,3,5,10\}$; fairness uses isotonic GB at $k=5$.
+\textit{Main analysis (RQ2--RQ5).} Stratified 5x2 cross-validation gives ten test sets. Inner OOF predictions fit calibrators and all thresholds, and a refitted model predicts the test half (test vs OOF PDs: KS $\leq0.056$). Costs use $k\in\{1,2,3,5,10\}$; fairness uses isotonic GB at $k=5$.
 
-\textit{Tuning and ablation.} Main results use library defaults, as the case study reports none; six models are also tuned by nested random search (20 candidates, OOF log-loss). The ablation removes each component and two preprocessing steps. Table~\ref{tab:setup} lists all settings.
+\textit{Tuning and ablation.} Main results use library defaults, as the case study gives no tuning details. Six models are also optimised by nested randomised search (20 candidates, OOF log-loss). The ablation removes each component and two pre-processing steps. All settings are in Table~\ref{tab:setup}.
 
 
 
@@ -220,7 +231,7 @@ We report AUC, PR-AUC, Brier score, ECE (ten bins)~\cite{naeini2015}, the cost~\
 \caption{Experimental settings, hyperparameters and environment (as set in the Python code).}
 \label{tab:setup}
 \centering
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{L{1.25cm}L{7.0cm}}
 \toprule
@@ -239,21 +250,21 @@ Software & Python 3.12, scikit-learn 1.9.1, LightGBM 4.7.0, XGBoost 3.4.1, Inter
 % =====================================================================================================
 \section{Results}\label{sec:results}
 
-\subsection{RQ1: Leakage from over-sampling before the split}\label{sec:rq1}
-Under the case-study protocol, $\lambda=46.7\%$ of Taiwan test clients and $\lambda_1=93.7\%$ of test defaulters have an exact copy in training (German: 39.4\%, 76.7\%). Models that memorize rows gain most (Fig.~\ref{fig:leak}): RF rises from 0.758 to 0.979 AUC and DT from 0.612 to 0.876 (German RF: 0.779 to 0.961); LR, NB and LDA barely change. Predicting that nobody defaults gives a weighted F1 of 0.68 and accuracy of 0.78, matching the published LR row.
-\ans{Strongly: most test defaulters are copied into training and flexible models gain up to 0.22 AUC; the published ranking is consistent with this effect.}
+\subsection{RQ1: Leakage from over-sampling prior to the split}\label{sec:rq1}
+Under the case-study protocol, $\lambda=46.7\%$ of Taiwanese test clients and $\lambda_1=93.7\%$ of test defaulters have exact duplicates in training (German: 39.4\%, 76.7\%). Models that memorise rows gain most (Fig.~\ref{fig:leak}): RF reaches 0.979 (+0.221) and DT 0.876 (+0.264), while LR, NB and LDA hardly change. Predicting no defaults gives weighted F1 = 0.68 and accuracy = 0.78 -- matching the published LR row.
+\ans{Strongly: most test defaulters are duplicated in training and flexible models gain up to 0.22 AUC, which the published ranking reflects.}
 
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_leakage.pdf}
-\caption{Test AUC of the case-study models when the data are split first or over-sampled before the split (mean of five 75/25 splits).}
+\caption{Test AUC of the case-study models when the data are split first or over-sampled prior to the split (mean of five 75/25 splits).}
 \label{fig:leak}
 \end{figure}
 
 \subsection{RQ2: Choice of classifier and glass-box accuracy}\label{sec:rq2}
-Table~\ref{tab:bench} reports leakage-free results. On the Taiwan data the EBM (AUC 0.781, 95\% CI 0.779--0.784), GB (0.780) and LGBM (0.776) lead; the $F$-test does not separate the EBM from GB ($p=0.16$) but from all others ($p\leq0.024$). On the German data the five best models lie within 0.007 AUC ($p\geq0.46$). Tuning mainly helps XGB (0.756 to 0.783) and RF (0.762 to 0.782); then tree-based models lie within 0.002 AUC (tuned LGBM first, $p=0.018$ vs.\ GB; German $p\geq0.19$). The EBM agrees with SHAP~\cite{lundberg2017} of GB (Spearman 0.70).
+Table~\ref{tab:bench} gives leakage-free results. On Taiwan, EBM and GB perform best, then LGBM. The $F$-test fails to separate EBM from GB ($p=0.16$) but separates it from all others ($p\leq0.024$). On German data the top five are within 0.007 AUC ($p\geq0.46$). Optimisation mainly helps XGB (0.756 to 0.783) and RF (0.762 to 0.782), then tree models are within 0.002 AUC (tuned LGBM first, $p=0.018$ vs GB; German $p\geq0.19$). EBM agrees with SHAP~\cite{lundberg2017} (Spearman 0.70).
 
-\ans{Little: at most 0.005 AUC (0.002 tuned); some gaps are significant, but costs at $k=5$ differ by at most 11 per 1{,}000 clients, far less than the decision components change. The glass-box EBM matches the best black box.}
+\ans{Little: up to 0.005 AUC (0.002 tuned); some differences are significant, but costs at $k=5$ differ by at most 11 per 1{,}000 customers. The glass-box EBM matches the best black box.}
 
 \begin{table}[!tb]
 \caption{Leakage-free 5x2 CV results (mean over ten test folds). Brier score and ECE for the Taiwan data before and after isotonic calibration; last column: AUC on the German data.}
@@ -286,33 +297,33 @@ DT   & 0.613 (0.004) & 0.289 & 0.275 & 0.164 & 0.275 & 0.004 & 0.619 \\
 \end{table}
 
 \subsection{RQ3: Resampling versus calibration}\label{sec:rq3}
-Inside the training data, ROS changes the AUC by at most 0.006 but inflates the PDs (Fig.~\ref{fig:cal}): GB's mean PD rises from 0.221, the true rate, to 0.423 (Brier 0.134 to 0.179; German 0.297 to 0.377 vs.\ 0.300). Isotonic calibration on OOF predictions restores them (Brier 0.135) and repairs models miscalibrated even without resampling (ECE of NB, DT, ADA from 0.15--0.28 to $\leq0.015$).
-\ans{No: it leaves ranking unchanged but inflates the PDs used for capital and decisions; calibration repairs them, so imbalance is better handled at the decision stage.}
+Inside training data, ROS changes the AUC by at most 0.006 but inflates the PDs (Fig.~\ref{fig:cal}) -- GB's mean PD rises from 0.221 (the true rate) to 0.423 (German 0.297 to 0.377 vs 0.300). Isotonic calibration on OOF predictions recovers them (Brier 0.135) and corrects models mis-calibrated even without re-sampling (ECE of NB, DT and ADA falls from 0.15--0.28 to $\leq0.015$).
+\ans{No: it keeps the ranking but inflates the PDs; calibration recovers them, so imbalance is better handled at the decision.}
 
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_calibration.pdf}
-\caption{Reliability curves of GB, pooled over the ten test folds: over-sampling inflates the PDs; isotonic calibration on OOF predictions restores them.}
+\caption{Reliability curves of GB, pooled over the ten test folds: over-sampling inflates the PDs and isotonic calibration on OOF predictions restores them.}
 \label{fig:cal}
 \end{figure}
 
 \subsection{RQ4: Cost-based decisions}\label{sec:rq4}
-Minimizing cost directly on OOF predictions, of isotonic PDs or raw scores, gives practically the decisions of~\eqref{eq:bayes} on isotonic PDs (within 2.6 per 1{,}000 clients for GB, LGBM and LR at every $k$; $p\geq0.07$): calibration removes the tuning and makes PDs usable for provisions. For Taiwan GB at $k=5$ (Fig.~\ref{fig:cost}), $1/6$ on calibrated PDs costs 554.5 (95\% CI 549.1--559.8) against 595.6 for the published 0.27, 591.0 for F1 and 740.6 for 0.5 ($p\leq0.04$); at $k=10$, 708.6 against 1{,}079.1 (34\%), only 9\% below refusing everyone. Fixed thresholds are optimal only by coincidence (0.27 at $k\approx2.7$); on the German data F1 is near-optimal at $k=5$ ($p=0.58$) but not at $k=1$ (353.2 vs.\ 266.6, $p=0.034$).
-\ans{Yes: on calibrated PDs $1/(1+k)$ matches direct cost tuning and costs up to 34\% less than the published F1 threshold; at $k=10$ the model is only 9\% cheaper than refusing everyone.}
+Minimising cost directly on OOF predictions (of isotonic PDs or raw scores) gives practically the decisions of~\eqref{eq:bayes} on isotonic PDs (within 2.6 per 1{,}000 clients for GB, LGBM and LR at every $k$; $p\geq0.07$), so calibration removes the tuning. For Taiwan GB at $k=5$ (Fig.~\ref{fig:cost}), $1/6$ on calibrated PDs costs 554.5 (95\% CI 549.1--559.8) vs 595.6 for the published 0.27, 591.0 for F1 and 740.6 for 0.5 ($p\leq0.04$). At $k=10$ it costs 708.6 against 1{,}079.1 (34\% less) -- but only 9\% below refusing everyone. On German data F1 is near-optimal at $k=5$ ($p=0.58$) but not at $k=1$ (353.2 vs 266.6, $p=0.034$).
+\ans{Yes. On calibrated PDs, $1/(1+k)$ matches direct cost tuning and costs up to 34\% less than the published F1 rule -- although at $k=10$ the model is only 9\% cheaper than refusing everyone.}
 
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_cost.pdf}
-\caption{Extra cost (\%) of three baseline rules relative to $1/(1+k)$ on isotonic PDs of GB; zero means as cheap as the proposed rule.}
+\caption{Extra cost (\%) of three baseline rules relative to $1/(1+k)$ on isotonic PDs of GB (zero means as cheap as the proposed rule).}
 \label{fig:cost}
 \end{figure}
 
 \subsection{RQ5: Fairness at a known cost}\label{sec:rq5}
-Table~\ref{tab:fair} and Fig.~\ref{fig:fair} give the fairness results. The Taiwan sex gap is small but real (EOD 0.027, $p=0.001$). With one threshold, clients under 25 are refused 54\% of the time against 38\% (EOD 0.155), and unawareness does not help (proxy AUC 0.80). CFT with $\varepsilon=0.05$ reduces the gap to 0.034 for 0.7 per 1{,}000 clients ($p=0.41$), leaving a small real gap ($p=0.016$); at noise level (0.022) it costs 8.8, Fairlearn 14.2. Over $\varepsilon=0.01,\dots,0.10$, CFT is cheaper than Fairlearn at an equal or smaller gap in five of six settings (age bands: 9.9 at EOD 0.032 vs.\ 31.6 at 0.031). B7 overshoots its budget on test folds and costs about the same as CFT (sex, age below 25: $p\geq0.34$), except for age bands at $\varepsilon=0.02$ (2.5 vs.\ 42.9; $p=0.43$). On the German data CFT reaches 0.079 for 48.2, still above noise ($p=0.002$), Fairlearn 0.153 for 179.6, and B7 does not reduce the gap; the sex gap is noise ($p=0.76$).
-\ans{At negligible cost for large groups: CFT reduces the Taiwan age gap from 0.155 to 0.034, or to noise level for 8.8, more cheaply than Fairlearn and mostly at the cost of the randomized optimum. Small-group gaps are mostly noise; the German age gap persists.}
+Table~\ref{tab:fair} and Fig.~\ref{fig:fair} give the fairness results. The Taiwan sex gap is small but real ($p=0.001$). With one threshold, 54\% of clients under 25 are refused vs 38\% of others, and unawareness does not help (proxy AUC 0.80). CFT with $\varepsilon=0.05$ reduces the gap to 0.034 for 0.7 per 1{,}000 clients ($p=0.41$), leaving a small real gap ($p=0.016$); at noise level ($\varepsilon=0.02$) it is cheaper than Fairlearn. Over $\varepsilon=0.01,\dots,0.10$, CFT is cheaper than Fairlearn at an equal or smaller gap in five of six settings. B7 overshoots its budget on test folds and costs about the same as CFT (sex, age below 25: $p\geq0.34$), except age bands at $\varepsilon=0.02$ (2.5 vs 42.9, $p=0.43$). On German data CFT reaches 0.079 for 48.2 (above noise, $p=0.002$), Fairlearn 0.153 for 179.6, and B7 does not help.
+\ans{At negligible cost for large groups: CFT cuts the Taiwan age gap from 0.155 to 0.034, more cheaply than Fairlearn and mostly close to the randomised optimum. Small-group gaps are mostly noise; the German gap remains.}
 
 \begin{table}[!tb]
-\caption{Fairness of GB decisions (Taiwan, $k=5$): test EOD and extra cost per 1{,}000 clients ($\Delta C$) relative to B5. $^*$Gap exceeds sampling noise (permutation $p<0.05$); floor: 95th percentile of the null~\eqref{eq:floor} for B5.}
+\caption{Fairness of GB decisions (Taiwan, $k=5$): test EOD and extra cost per 1{,}000 clients ($\Delta C$) relative to B5. $^*$Difference exceeds sampling noise (permutation $p<0.05$); floor: 95th percentile of the null~\eqref{eq:floor} for B5.}
 \label{tab:fair}
 \centering
 \footnotesize
@@ -334,7 +345,7 @@ Marital      & 0.097$^*$ & 0.082 & 0.093$^*$ & 34.8 & 0.048$^*$ & 169.5 & 0.107$
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_fairness.pdf}
-\caption{Extra cost against equalized-odds difference for age below 25 at $k=5$, CFT and B7 for $\varepsilon=0.01,\dots,0.10$ (bottom left is best); shaded: below the noise floor of B5.}
+\caption{Extra cost against equalised-odds difference for age below 25 at $k=5$, CFT and B7 for $\varepsilon=0.01,\dots,0.10$ (bottom left is best); shaded: below the noise floor of B5.}
 \label{fig:fair}
 \end{figure}
 
@@ -342,27 +353,30 @@ Marital      & 0.097$^*$ & 0.082 & 0.093$^*$ & 34.8 & 0.048$^*$ & 169.5 & 0.107$
 \section{Ablation Study and Failure Analysis}\label{sec:ablation}
 
 \subsection{Ablation study}
-Table~\ref{tab:ablation} removes one component at a time. Removing calibration hurts miscalibrated models (up to $+207.6$, German LGBM); replacing the cost rule is costliest (GB up to $+355.0$ with F1, $+1{,}123.6$ with 0.5); ROS without calibration adds 173.6 (Taiwan GB, $k=5$), which calibration removes; removing CFT restores the age gap of 0.155. Standardization matters only for KNN and the MLP: decision components matter far more than the classifier.
+Table~\ref{tab:ablation} removes one component at a time. Removing calibration hurts mis-calibrated models (up to $+207.6$, German LGBM) and replacing the cost rule costs the most (GB up to $+355.0$ with F1, $+1{,}123.6$ with 0.5). ROS without calibration adds 173.6 (Taiwan GB), which calibration removes; dropping CFT restores the age gap of 0.155; standardisation matters only for KNN and the MLP.
 
 \input{tables/ablation.tex}
 
 \subsection{Failure analysis}
-The pipeline fails or helps little in four situations. (1)~\emph{Small groups:} for the 377 ``other'' marital clients OOF thresholds do not transfer ($\varepsilon=0.02$ refuses 89\% of clients, +169.5), Fairlearn and B7 fail too, and the unaware gap is not significant ($p=0.15$); the test EOD exceeds $\varepsilon$ in 20--50\% of folds for age below 25. (2)~\emph{Small calibration sets:} isotonic calibration on 500 German OOF predictions adds noise to GB (590.0 vs.\ 560.8 raw), and young German applicants' PDs are too low (0.348 vs.\ 0.409). (3)~\emph{Severe cost ratios:} the rule refuses 76\% of Taiwan clients at $k=10$. (4)~\emph{Reproduction:} the published table was not matched exactly (mean difference 0.053--0.082).
+The pipeline fails or helps little in four situations. (1)~\emph{Small groups:} for the 377 ``other'' marital clients OOF thresholds do not transfer ($\varepsilon=0.02$ refuses 89\% of clients), Fairlearn and B7 also fail, and the gap is not significant ($p=0.15$); for age below 25 test EOD exceeds $\varepsilon$ in 20--50\% of folds. (2)~\emph{Small calibration sets:} isotonic calibration on 500 German OOF predictions adds noise to GB (590.0 vs 560.8 raw) and underestimates young applicants' risk (0.348 vs 0.409). (3)~\emph{Severe cost ratios:} at $k=10$ the rule refuses 76\% of Taiwan clients. (4)~\emph{Reproduction:} the published table was not matched exactly (mean gap 0.053--0.082).
 
 % =====================================================================================================
 \section{Conclusion and Future Work}\label{sec:concl}
-We proposed a leakage-free pipeline with cost-optimal fair thresholding. The hypotheses that pre-split over-sampling inflates the AUC (RQ1) and that $1/(1+k)$ needs no tuning and beats F1 (RQ4) are supported on both data sets; that leading classifiers differ materially (RQ2) and that over-sampling improves ranking (RQ3) are rejected; and that gaps are reducible at low cost (RQ5) holds for large groups only. Honest evaluation, calibrated PDs, cost-based decisions and a priced fairness audit matter more than the classifier.
+We proposed a leakage-free pipeline with cost-optimal fair thresholding. On both data sets H1 and H4 are supported: pre-split over-sampling inflates the AUC, and $1/(1+k)$ needs no tuning and beats F1 (except German at $k=5$, where F1 is near-optimal). H2 and H3 are rejected: top classifiers do not differ materially and over-sampling does not improve ranking. H5 holds for large groups only.
+
+\subsection{Discussion}
+Unlike model-centric studies~\cite{lessmann2015,mapfumo2026}, we find the decision steps matter more than the model; our PD results agree with~\cite{vandengoorbergh2022}. Where~\cite{kozodoi2022} priced fairness processors in profit, a deterministic rule reaches near-equal error rates at negligible cost for large groups, and some gaps (Taiwan marital status, German sex) are only noise. Lenders should fix the protocol and decision rule before seeking a better model, and auditors should test a gap against noise before mitigating it.
 
 
 
 \subsection{Limitations and threats to validity}
-Both data sets are old (Taiwan: 2005) and contain accepted clients only (selection bias); the German data are small and $k$ is assumed. Clients under 25 default more often (27\% vs.\ 22\% Taiwan, 41\% vs.\ 28\% German), so equalizing error rates is a normative choice, as is using the attribute at decision time.
+Both data sets are old (Taiwan: 2005) with accepted clients only (selection bias); the German data are small and we assume Taiwan's $k$. Clients under 25 default more often (27\% vs 22\% Taiwan, 41\% vs 28\% German), so equalising error rates is a normative choice -- as is using the attribute at decision time.
 
 \subsection{Future work}
-Future work will send uncertain clients to human review, estimate $k$ from loss data, extend CFT to intersectional groups and use recent loan-level data.
+In future we will send uncertain clients to human review, estimate $k$ from loss data, extend CFT to intersectional groups and use recent loan-level data.
 
 \section*{Data, Code and Use of AI Tools}
-Both data sets are public (UCI~\cite{uci350,hofmann1994}); code, seeds and result files reproducing every table and figure are at \url{https://github.com/TalhaMaaz/credit-default-decisions}. The authors used an AI assistant (Claude, Anthropic) to help write and debug the analysis code and to edit the text; every number is produced by the released code, and the authors take full responsibility for the content.
+Both data sets are public and anonymised (UCI~\cite{uci350,hofmann1994}) and involve no human participants, so no ethics approval was required; code, seeds and results for every table and figure are at \url{https://github.com/TalhaMaaz/credit-default-decisions}. The authors used an AI assistant (Claude, Anthropic) to help write and debug the analysis code and to edit the text; the released code produces every number, and the authors take full responsibility for the content.
 
 \balance
 \bibliographystyle{IEEEtran}
