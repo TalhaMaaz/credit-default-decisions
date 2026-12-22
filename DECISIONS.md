@@ -224,3 +224,12 @@ To stay at 9 pages:
 - **Floats:** notation table removed (symbols defined in text); verdict table replaced by one sentence per RQ in the Conclusion; settings, data and related-work tables condensed (Table I merges Corbett-Davies/Menon and the three audit studies); Algorithm 1 compacted to 4 steps; four result figures 8–10% shorter; float and display spacing tightened.
 - **Text:** every section shortened (~30%); all five RQ answers, all key numbers and the review fixes (F-test, permutation test, B7, frontier, disparate treatment, threats to validity, AI statement) kept. Number check: every number in the 6-page text appears in the verified 9-page text (except 399 = 345 + 54 merged rows).
 - Build: 6 pages, exit 0, no overfull hbox, no undefined references.
+
+## D32 (22 Dec 2026): guide-based revision, 7 pages, and walkthrough notebooks
+
+- **Base text:** the authors' human-rewritten v2 (British spelling, seven fixes of 22 Dec) replaces the previous 6-page text; `src/paper_figs.py` and `src/make_tables.py` now print the v2 wording ("Equalised-odds difference", "No standardisation", "Pre-processing removed").
+- **Instructor's writing guides** (PIEAS research-writing slides, Cheng's paper-writing notes, Branson's "Anatomy of a research paper", the publication-process and peer-review slides) applied: concrete opening example in the introduction (RF AUC 0.98 only because of copies; 0.76 without); hypotheses H1–H5 stated and answered in the Conclusion; section pointers on every contribution; a Discussion subsection relating the findings to Lessmann, van den Goorbergh and Kozodoi and stating implications for lenders and auditors; notation table restored; ethics statement (public anonymised data, no human participants); abstract cut from 11 to 8 sentences; 17 passive phrases made active; numbers that repeat the tables removed from the text.
+- **Length:** the instructor allows up to 8 pages; the paper is 7, with template-default float/caption/equation spacing restored and tables at 8 pt (no tightening hacks). Removed citations (redundant): zhang2025, nori2019, holm1979; Table I row Xu 2025 removed (still cited in the text). 36 references.
+- **Not added:** a funding / conflict-of-interest line (to be confirmed by the authors).
+- **Notebooks:** `notebooks/00–06` import `src/` and load `results/`, show the key functions, redraw every paper table and figure and run two live checks (leakage share λ = 46.7% and the k = 5 GB cost 554.46 both reproduced exactly). Committed with outputs; `notebooks/html/` holds browser copies.
+

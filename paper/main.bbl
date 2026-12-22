@@ -41,9 +41,6 @@ M.~S. Santos, J.~P. Soares, P.~H. Abreu, H.~Araujo, and J.~Santos, ``Cross-valid
 \bibitem{lessmann2015}
 S.~Lessmann, B.~Baesens, H.-V. Seow, and L.~C. Thomas, ``Benchmarking state-of-the-art classification algorithms for credit scoring: An update of research,'' \emph{European Journal of Operational Research}, vol. 247, no.~1, pp. 124--136, 2015.
 
-\bibitem{zhang2025}
-R.~Zhang, I.~Li, and Z.~Ding, ``An interpretable credit risk assessment model with boundary sample identification,'' \emph{PeerJ Computer Science}, vol.~11, p. e2988, 2025.
-
 \bibitem{mapfumo2026}
 I.~Mapfumo and T.~Shongwe, ``Performance evaluation of machine learning and deep learning models for credit risk prediction,'' \emph{Journal of Risk and Financial Management}, vol.~19, no.~3, p. 210, 2026.
 
@@ -107,9 +104,6 @@ C.~DiCiccio, S.~Vasudevan, K.~Basu, K.~Kenthapadi, and D.~Agarwal, ``Evaluating 
 \bibitem{lou2013}
 Y.~Lou, R.~Caruana, J.~Gehrke, and G.~Hooker, ``Accurate intelligible models with pairwise interactions,'' in \emph{Proc. 19th ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2013, pp. 623--631.
 
-\bibitem{nori2019}
-H.~Nori, S.~Jenkins, P.~Koch, and R.~Caruana, ``{InterpretML}: A unified framework for machine learning interpretability,'' arXiv:1909.09223, 2019.
-
 \bibitem{lundberg2017}
 S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Advances in Neural Information Processing Systems 30}, 2017, pp. 4765--4774.
 
@@ -130,9 +124,6 @@ M.~P. Naeini, G.~F. Cooper, and M.~Hauskrecht, ``Obtaining well calibrated proba
 
 \bibitem{demsar2006}
 J.~Dem{\v{s}}ar, ``Statistical comparisons of classifiers over multiple data sets,'' \emph{Journal of Machine Learning Research}, vol.~7, pp. 1--30, 2006.
-
-\bibitem{holm1979}
-S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scandinavian Journal of Statistics}, vol.~6, no.~2, pp. 65--70, 1979.
 
 \bibitem{alpaydin1999}
 E.~Alpayd{\i}n, ``Combined $5\times2$ cv {F} test for comparing supervised classification learning algorithms,'' \emph{Neural Computation}, vol.~11, no.~8, pp. 1885--1892, 1999.

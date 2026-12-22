@@ -36,6 +36,7 @@ second benchmark: Statlog German Credit. Paper: [`paper/main.pdf`](paper/main.pd
 ├── reproduce.sh            one command: data → experiments → figures/tables → paper
 ├── requirements.txt        direct dependencies (pinned); requirements-lock.txt = full environment
 ├── data/                   README with sources; raw files are downloaded, not committed
+├── notebooks/            walkthrough notebooks, one per research question (outputs saved; html/ = browser copies)
 ├── src/
 │   ├── download_data.py    fetch UCI 350 (Taiwan) and UCI 144 (German)
 │   ├── common.py           paths, loading/cleaning, ECE, plotting defaults
@@ -55,6 +56,27 @@ second benchmark: Statlog German Credit. Paper: [`paper/main.pdf`](paper/main.pd
 ├── paper/                  LaTeX source (main.tex, refs.bib, figures/, tables/) and main.pdf
 └── DECISIONS.md            log of every design decision, with the reason
 ```
+
+## Walkthrough notebooks (start here)
+
+The notebooks in [`notebooks/`](notebooks/) are a read-only tour of the project: each one imports the real code from
+`src/`, shows the key functions, loads the saved results from `results/` and redraws the paper's tables and figures in
+seconds. Nothing is retrained. They are committed with their outputs, so they can be read on GitHub without running
+anything; `notebooks/html/` has the same notebooks as web pages.
+
+| Notebook | Paper | Content |
+|---|---|---|
+| [`00_overview`](notebooks/00_overview.ipynb) | III-B, IV | idea, pipeline, the two data sets, where the code lives |
+| [`01_RQ1_leakage`](notebooks/01_RQ1_leakage.ipynb) | V-A | leakage share and AUC inflation; live recomputation of λ |
+| [`02_RQ2_models`](notebooks/02_RQ2_models.ipynb) | V-B | 12-model benchmark, German data, tuning |
+| [`03_RQ3_calibration`](notebooks/03_RQ3_calibration.ipynb) | V-C | over-sampling vs calibration, reliability curves |
+| [`04_RQ4_cost_decisions`](notebooks/04_RQ4_cost_decisions.ipynb) | V-D | threshold rules and costs; live recomputation of the k = 5 cost |
+| [`05_RQ5_fairness`](notebooks/05_RQ5_fairness.ipynb) | V-E | CFT, Fairlearn, B7, permutation test, frontier |
+| [`06_ablation`](notebooks/06_ablation.ipynb) | VI | component and pre-processing ablation |
+| [`07_full_source_code`](notebooks/07_full_source_code.ipynb) | – | every line of `src/` and `reproduce.sh`, displayed (not run) |
+
+To run them, open them in VS Code with the `.venv` kernel, or install JupyterLab (`uv pip install --python .venv/bin/python jupyterlab`) and run `.venv/bin/jupyter lab notebooks/`. The two live checks and the
+reliability curves need the cached predictions `results/*.joblib`, which `bash reproduce.sh` creates.
 
 ## Reproduce
 
