@@ -102,3 +102,9 @@ Without `--fresh` the study scripts reuse cached cross-validation predictions in
 
 Taiwan credit card clients (UCI 350) and Statlog German Credit (UCI 144), both CC BY 4.0; see
 [`data/README.md`](data/README.md).
+
+## Authors
+
+- Muhammad Talha Maaz ([@TalhaMaaz](https://github.com/TalhaMaaz))
+- Takreem Atif ([@TakreemAtif](https://github.com/TakreemAtif))
+- Dr. Ijaz Hussain (instructor)
